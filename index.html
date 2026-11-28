@@ -1852,6 +1852,43 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
 @keyframes ptLogo{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @keyframes ptLogoOut{to{opacity:0;scale:1.25}}
 @keyframes ptDone{to{visibility:hidden;pointer-events:none}}
+/* GIVEAWAY POP-UP: a mini version of the giveaway hero, the whole card links to giveaway.html */
+.gwp{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:80;width:380px;opacity:0;visibility:hidden;translate:0 24px;scale:.96;transition:opacity .45s ease,translate .6s cubic-bezier(.2,.9,.25,1.1),scale .6s cubic-bezier(.2,.9,.25,1.1),visibility 0s .6s}
+.gwp.on{opacity:1;visibility:visible;translate:0 0;scale:1;transition-delay:0s}
+.gwp-card{position:relative;display:block;height:236px;border-radius:20px;overflow:hidden;isolation:isolate;color:#fff;text-align:center;background:#0a0807;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 0 0 1px rgba(255,74,38,.18),0 24px 60px rgba(0,0,0,.7),0 0 60px rgba(255,74,38,.14);transition:box-shadow .3s,translate .3s}
+.gwp-card:hover{translate:0 -3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 1px rgba(255,74,38,.45),0 30px 70px rgba(0,0,0,.75),0 0 80px rgba(255,74,38,.28)}
+.gwp-card::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/hero-bg.png) center top/cover no-repeat;opacity:.9}
+.gwp-card::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 45%,rgba(255,74,38,.12),transparent 70%),linear-gradient(0deg,rgba(10,8,7,.9),transparent 55%)}
+.gwp-f{position:absolute;top:6px;height:calc(100% - 6px);width:150px;object-fit:cover;object-position:top;z-index:-1;pointer-events:none;mix-blend-mode:lighten;--fm:linear-gradient(to bottom,#000 60%,transparent 98%),linear-gradient(var(--fd,to right),transparent 0%,#000 14%,#000 60%,transparent 100%);-webkit-mask-image:var(--fm);mask-image:var(--fm);-webkit-mask-composite:source-in;mask-composite:intersect}
+.gwp-f.l{left:-18px}.gwp-f.r{right:-18px;--fd:to left}
+.gwp-in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 92px}
+.gwp-chip{font-family:var(--f-ui);font-weight:700;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffb3a3;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 10px;border-radius:99px;background:rgba(255,74,38,.14);box-shadow:inset 0 0 0 1px rgba(255,74,38,.38)}
+.gwp-chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px rgba(255,74,38,.9);animation:gwpblink 1.4s ease-in-out infinite}
+.gwp h3{font-size:27px;line-height:.92;white-space:nowrap}
+.gwp h3 .o{white-space:nowrap}
+.gwp-cd{display:flex;gap:4px}
+.gwp-cd span{width:40px;padding:5px 0 4px;border-radius:8px;background:rgba(14,10,9,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);display:flex;flex-direction:column;align-items:center;gap:2px}
+.gwp-cd b{font-family:var(--f-ui);font-weight:700;font-size:15px;line-height:1;font-variant-numeric:tabular-nums}
+.gwp-cd small{font-family:var(--f-ui);font-weight:600;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+.gwp-go{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 16px;border-radius:99px;background:linear-gradient(#ff6a40,#ff3a10);font-family:var(--f-ui);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 20px rgba(255,74,38,.45),inset 0 1px 0 rgba(255,255,255,.3);white-space:nowrap}
+.gwp-go i{font-style:normal;transition:translate .25s}
+.gwp-card:hover .gwp-go i{translate:3px 0}
+.gwp-x{position:absolute;top:8px;right:8px;z-index:2;width:28px;height:28px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:16px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s}
+.gwp-x:hover{background:rgba(255,74,38,.7)}
+@keyframes gwpblink{50%{opacity:.35}}
+/* phones: a slim strip (Perry, one-line offer, button) so it never covers the hero */
+@media (max-width:640px){
+  .gwp{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto}
+  .gwp-card{height:68px;border-radius:16px}
+  .gwp-f.r,.gwp-chip,.gwp-cd{display:none}
+  .gwp-f.l{left:-8px;top:2px;width:76px;height:calc(100% - 2px);--fm:linear-gradient(to right,#000 55%,transparent)}
+  .gwp-in{flex-direction:row;justify-content:space-between;gap:10px;padding:0 12px 0 70px;text-align:left}
+  .gwp h3{font-size:16px;line-height:1;white-space:normal}.gwp h3 br{display:none}
+  .gwp-go{height:34px;padding:0 14px;font-size:11px;flex:none}
+  .gwp-x{top:-9px;right:-7px;width:24px;height:24px;font-size:14px;background:#1a1a1a;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.5)}
+  .gwp-card{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.gwp,.gwp-card{transition:opacity .2s,visibility 0s}.gwp{translate:none;scale:none}.gwp-chip::before{animation:none}}
 </style>
 </head>
 <body>
@@ -2133,8 +2170,35 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
   <div class="foot-bot"><p class="legal">Available in most US states; not available in Nevada. Event contracts are offered through a regulated exchange partner. Age and location requirements apply. Screens and prices shown are examples. [Partner disclosure, state list and age copy pending legal review.]</p><span class="copy">© 2026 Fight App</span></div>
 </div>
 </footer>
+<aside class="gwp" id="gwPop" aria-label="Giveaway">
+  <a class="gwp-card" href="giveaway.html" data-pt>
+    <img class="gwp-f l" src="img/perry.webp" alt="" width="1024" height="1536" loading="lazy">
+    <img class="gwp-f r" src="img/nickal.webp" alt="" width="1024" height="1536" loading="lazy">
+    <span class="gwp-in">
+      <span class="gwp-chip">Giveaway · Free to enter</span>
+      <h3 class="disp it">Win $2,000 + <br><span class="o">Fight Night <br>Tickets</span></h3>
+      <span class="gwp-cd" id="gwpCd" aria-hidden="true"><span><b>--</b><small>Days</small></span><span><b>--</b><small>Hrs</small></span><span><b>--</b><small>Min</small></span><span><b>--</b><small>Sec</small></span></span>
+      <span class="gwp-go">Enter free <i>→</i></span>
+    </span>
+  </a>
+  <button class="gwp-x" type="button" aria-label="Close giveaway">×</button>
+</aside>
 </div>
 </div>
+
+<script>
+/* giveaway pop-up: slides in a few seconds after load, stays closed for the session once dismissed */
+(function(){
+  const pop=document.getElementById('gwPop');if(!pop)return;
+  let off=false;try{off=sessionStorage.getItem('gwpop')==='0'}catch(_){}
+  if(off)return;
+  const END=new Date('2027-01-15T23:59:59-05:00').getTime(),cells=pop.querySelectorAll('.gwp-cd b'),p=n=>String(n).padStart(2,'0');
+  const tick=()=>{let s=Math.max(0,Math.floor((END-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];cells.forEach((c,i)=>c.textContent=p(v[i]))};
+  tick();setInterval(tick,1000);
+  setTimeout(()=>pop.classList.add('on'),2500);
+  pop.querySelector('.gwp-x').addEventListener('click',()=>{pop.classList.remove('on');try{sessionStorage.setItem('gwpop','0')}catch(_){}});
+})();
+</script>
 
 <script>
 (function(){
