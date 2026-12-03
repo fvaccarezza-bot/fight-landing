@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fight App Landings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png?v=3">
+<link rel="apple-touch-icon" href="img/icon-512.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fight App · Predict. Compete. Win.">
+<meta property="og:description" content="Pick UFC fights, compete with friends and climb the leaderboard.">
+<meta property="og:image" content="img/og.png?v=3">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="img/og.png?v=3">
 <script>/* page transition: arriving from the other landing starts covered (see .pt) */try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -452,7 +461,7 @@ footer .brand{color:#fff}
   .us-hero h1{font-size:clamp(76px,7.6vw,116px)}
   .us-hero .hero-pair{display:none}
   .hero-slot{display:block;position:relative;justify-self:center;width:340px;aspect-ratio:1180/2475}
-  .hero-slot::before{content:"";position:absolute;left:50%;top:50%;width:640px;height:640px;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,74,38,.13),rgba(255,74,38,.035) 55%,transparent 75%)}
+  .hero-slot::before{content:"";position:absolute;left:50%;top:50%;width:640px;height:640px;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,74,38,.2),rgba(255,74,38,.06) 55%,transparent 75%)}
   .hero-slot::after{content:"";position:absolute;left:16%;right:8%;bottom:-14px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.35) 60%,transparent);filter:blur(5px)}
 }
 /* while the phone is travelling down from the hero, the step number waits */
@@ -466,6 +475,21 @@ footer .brand{color:#fff}
 /* hero integration (all scale with --tw, so they fade out as the phone lands in How it works) */
 .hs-glare{background:linear-gradient(115deg,rgba(255,200,170,0) 30%,rgba(255,190,150,.16) 44%,rgba(255,190,150,0) 58%)}
 .hs-rim{position:absolute;z-index:2;inset:3.9% 3.8%;border-radius:48px;pointer-events:none;opacity:var(--tw);box-shadow:inset -20px 0 38px -16px rgba(255,128,80,.3),inset 0 10px 24px -12px rgba(255,170,120,.12),inset 1px 0 0 rgba(255,255,255,.05),18px -10px 40px -12px rgba(255,74,38,.18)}
+/* light fanning up out of the top of the phone, symmetric (ref: "market signals" bar), on brand: warm orange rays, a hot rim on the top edge */
+.hs-beam{position:absolute;z-index:-1;left:-65%;top:-62%;width:230%;height:100%;overflow:hidden;pointer-events:none;
+  -webkit-mask:radial-gradient(52% 95% at 50% 100%,#000 15%,rgba(0,0,0,.55) 50%,transparent 85%),linear-gradient(#000 70%,transparent 99%),linear-gradient(90deg,transparent 30%,#000 44%);-webkit-mask-composite:source-in,source-in;mask:radial-gradient(52% 95% at 50% 100%,#000 15%,rgba(0,0,0,.55) 50%,transparent 85%) intersect,linear-gradient(#000 70%,transparent 99%) intersect,linear-gradient(90deg,transparent 30%,#000 44%);
+  mix-blend-mode:screen;animation:hsbeam 7s ease-in-out infinite}
+.hs-beam>i{position:absolute;top:0;bottom:0;left:-30%;right:-30%;filter:blur(10px);will-change:transform;
+  background:repeating-linear-gradient(118deg,transparent 0 10px,rgba(255,190,110,.22) 38px,transparent 66px,rgba(255,155,70,.13) 92px,transparent 116px,rgba(255,218,150,.27) 146px,transparent 180px,transparent 200px)}
+@keyframes hsbeam{50%{opacity:.75}}
+.hs-top{position:absolute;z-index:3;left:20%;right:20%;top:3.75%;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,190,115,.78) 22%,#fff8e6 50%,rgba(255,190,115,.78) 78%,transparent);box-shadow:0 0 12px 2px rgba(255,165,75,.62),0 0 32px 7px rgba(255,130,50,.3)}
+@media (prefers-reduced-motion:reduce){.hs-beam{animation:none}}
+.hsm .hs-beam{left:-50%;width:200%}
+/* small bright reflection running around the frame edge at an uneven pace (rotating child inside a masked ring: compositor only) */
+.hs-ring{position:absolute;z-index:3;inset:3.9% 3.8%;border-radius:15.3%/7.3%;padding:1.6px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hs-ring>i{position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(transparent 0 343deg,rgba(255,140,90,.35) 348deg,#fff 354deg,rgba(255,200,170,.8) 356deg,transparent 360deg);animation:hsring 7.5s infinite}
+@keyframes hsring{0%{rotate:0deg;animation-timing-function:cubic-bezier(.6,0,.3,1)}22%{rotate:160deg;animation-timing-function:ease-out}34%{rotate:182deg;animation-timing-function:cubic-bezier(.7,0,.2,1)}58%{rotate:300deg;animation-timing-function:ease-in-out}71%{rotate:318deg;animation-timing-function:cubic-bezier(.5,0,.1,1)}86%{rotate:346deg;animation-timing-function:ease-out}100%{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.hs-ring{display:none}}
 .hs-side{box-shadow:0 30px 60px rgba(0,0,0,calc(var(--tw) * .55)),18px 0 48px -8px rgba(255,74,38,calc(var(--tw) * .1))}
 .hs-front{inset:28% -28% -6% -28%;z-index:4;opacity:var(--tw)}
 .hs:not(.trav) .hs-front{display:none}
@@ -482,7 +506,7 @@ footer .brand{color:#fff}
   .hs.hsm{display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
   .hsm .hs-ph{width:min(260px,66vw)}
   .hsm-ph{position:relative}
-  .hsm-ph::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,74,38,.14),transparent 72%);pointer-events:none}
+  .hsm-ph::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,74,38,.1),transparent 72%);pointer-events:none}
   .hsm .hs-step{order:-1;min-height:0;opacity:1;padding:0;align-items:center}
   #u-how .sec-head h2{display:none}
   #u-how .sec-head{margin-bottom:36px}
@@ -521,6 +545,14 @@ footer .brand{color:#fff}
 .sparks>i{position:absolute;border-radius:50%;background:#ffb38a;opacity:0;box-shadow:0 0 8px 2px rgba(255,74,38,.8);animation:spark linear infinite}
 @keyframes spark{0%{opacity:0;translate:0}10%{opacity:var(--o)}80%{opacity:var(--o)}to{translate:var(--dx) calc(var(--rise)*-1);opacity:0;scale:.5}}
 @media (max-width:640px){.sparks>i:nth-child(n+46){display:none}}
+/* hero embers */
+.sparks.embers>i{box-shadow:none;background:none;animation-name:ember;animation-timing-function:linear}
+.sparks.embers>.em-s{border-radius:99px;background:linear-gradient(to top,rgba(255,74,38,0),#ff7a45 35%,#ffd2b0 80%,#fff3e6);box-shadow:0 0 6px 1px rgba(255,90,40,.55)}
+.sparks.embers>.em-b{border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,90,.9),rgba(255,74,38,.35) 55%,transparent);animation-name:emberslow}
+.sparks.embers>.em-d{border-radius:50%;background:#ffc7a6;box-shadow:0 0 4px 1px rgba(255,74,38,.5);animation-name:emberslow}
+@keyframes ember{0%{opacity:0;translate:0}7%{opacity:var(--o)}22%{opacity:calc(var(--o)*.55)}34%{opacity:var(--o)}52%{opacity:calc(var(--o)*.7)}62%{opacity:var(--o)}100%{opacity:0;translate:var(--dx) calc(var(--rise)*-1)}}
+@keyframes emberslow{0%{opacity:0;translate:0}20%{opacity:var(--o)}75%{opacity:var(--o)}100%{opacity:0;translate:var(--dx) calc(var(--rise)*-1)}}
+
 @media (prefers-reduced-motion:reduce){.sparks{display:none}}
 .store{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 16px;border-radius:14px;background:#fff;color:#000;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.2),0 1px 4px rgba(0,0,0,.5);transition:filter .2s,transform .18s}
 .store:hover{filter:brightness(.94)}.store:active{transform:scale(.98)}
@@ -1059,6 +1091,8 @@ footer .brand{color:#fff}
 @keyframes hsbreathe{50%{scale:1.1;opacity:.7}}
 @keyframes hsspin{to{rotate:1turn}}
 @media (prefers-reduced-motion:reduce){.hs-stick::before,.hs-stick::after{animation:none}}
+/* the phone carries its own glow now: no extra round glow/sweep from the section */
+.hs-stick::before,.hs-stick::after,.hero-slot::before,.hsm-ph::before{display:none}
 .hs-tilt{position:relative;transform:translateY(calc((.5 - var(--p,.5)) * 70px))}
 .hs-scr::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.04) 55%,transparent 65%);transform:translateX(-120%)}
 .hs-ph.swap .hs-scr::after{animation:hsglare 1s cubic-bezier(.3,0,.2,1)}
@@ -1070,7 +1104,7 @@ footer .brand{color:#fff}
 .hs.nt,.hs.nt *,.hs.nt *::before,.hs.nt *::after{transition:none!important}
 .hs-pw{position:absolute;inset:0;filter:drop-shadow(0 24px 30px rgba(0,0,0,.7));opacity:0;transition:opacity .08s ease}
 .hs-pi{position:absolute;inset:0;background:var(--im) 0 0/100% 100% no-repeat;transition:transform .9s cubic-bezier(.34,1.35,.64,1)}
-.pw1 .hs-pi{--im:url(img/screens/s1-list.jpg);background-size:100% 137.7%;background-position:0 73.26%;clip-path:inset(48.63% 3.98% 39.24% 3.98% round 3.6%/1.7%);transform-origin:50% 54%}
+.pw1 .hs-pi{--im:url(img/screens/s1-list.jpg?v=2);background-size:100% 137.7%;background-position:0 73.26%;clip-path:inset(48.63% 3.98% 39.24% 3.98% round 3.6%/1.7%);transform-origin:50% 54%}
 /* step 2 (Figma 6082:30690): the Mike Perry pick button lifts out */
 .pw2{container-type:inline-size}
 .pw2 .hs-pi{background:none;transform-origin:26% 57%}
@@ -1082,7 +1116,7 @@ footer .brand{color:#fff}
 @keyframes hsrise{from{opacity:0;translate:0 45%}to{opacity:1;translate:none}}
 .s2-ev{position:absolute;left:50%;top:18.65%;translate:-50% 0;font:700 3.483cqw/1 var(--f-ui);letter-spacing:.149cqw;color:#fff;white-space:nowrap;transition:opacity .4s ease,transform .5s cubic-bezier(.5,0,.2,1)}
 .hs:is([data-step="1"],[data-step="2"]) .s2-ev{opacity:0;transform:translateY(-60%);transition-delay:2.2s}
-/* tap on Perry: button presses in, springs up a touch and stays inside the screen; Dillon fades to b&w */
+/* tap on Perry: button presses in, springs up a touch and stays inside the screen; Nickal fades to b&w */
 .pw2{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
 @keyframes hstap{0%,38%{transform:none}52%{transform:scale(.94)}72%{transform:scale(1.01)}100%{transform:none}}
 @keyframes hsripple{0%{scale:0;opacity:.7}100%{scale:3;opacity:0}}
@@ -1109,12 +1143,12 @@ footer .brand{color:#fff}
 @keyframes hsbig{from{scale:1;translate:none}to{scale:1.42;translate:-16.5% 54%}}
 .hs:is([data-step="1"],[data-step="2"]) .hs-s2 .na{scale:1.12;top:58%}
 .hs[data-step="1"] .hs-s2 .na{transition:left .8s cubic-bezier(.5,0,.15,1) 2.25s,translate .8s cubic-bezier(.5,0,.15,1) 2.25s,scale .8s cubic-bezier(.34,1.3,.64,1) 3.2s,top .9s cubic-bezier(.34,1.2,.64,1) 3.2s}
-/* step 02: Mike shoves Danis (and his button) out and takes the middle */
+/* step 02: Mike shoves Nickal (and his button) out and takes the middle */
 .hs-s2{container-type:inline-size}
 .s2-pt{position:absolute;top:22.88%;width:53.73%;aspect-ratio:1;overflow:hidden;transform-origin:50% 100%;-webkit-mask:linear-gradient(#000 60%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 60%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
 .s2-pt img{position:absolute;top:0;max-width:none;height:auto}
 .pa{left:-5.97%}.pa img{left:0;width:92.59%}
-.pb{left:52.24%}.pb img{left:-2.31%;width:97.22%}
+.pb{left:52.24%;mix-blend-mode:lighten}.pb img{left:-2%;width:103%;top:3%;filter:saturate(.5) contrast(1.18) brightness(.97)}
 .s2-nm{position:absolute;top:44.85%;font:600 3.483cqw/4.478cqw var(--f-ui);letter-spacing:.149cqw;color:#fff;white-space:nowrap;transition:left .8s cubic-bezier(.5,0,.15,1),translate .8s cubic-bezier(.5,0,.15,1)}
 .s2-nm b{display:block;font-weight:600}
 .s2-nm i{display:block;width:19.9cqw;height:.5cqw;margin-top:1.99cqw;border-radius:.25cqw;background:#ff4a26}
@@ -1218,13 +1252,24 @@ footer .brand{color:#fff}
 .hs-steps::after{background:linear-gradient(var(--orange),#ff8a5c);box-shadow:0 0 12px rgba(255,74,38,.7);transform-origin:top;transform:scaleY(var(--p,0))}
 @media (prefers-reduced-motion:reduce){.hs-tilt{transform:none}.hs-ph.swap,.hs-ph.swap .hs-scr::after{animation:none}}
 .hs-ph{position:relative;width:340px;aspect-ratio:1180/2475;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+/* orange light glow that travels with the phone (static, no animation) */
+.hs-ph{isolation:isolate}
+/* ember cluster right behind the phone (same embers as the hero), concentrated, travels with it */
+.sparks.embers>i,.sparks.embers>.em-b,.sparks.embers>.em-d{animation-name:emberup}
+@keyframes emberup{0%{opacity:0;translate:0;scale:1;animation-timing-function:cubic-bezier(.3,.18,.7,.82)}7%{opacity:var(--o)}20%{translate:calc(var(--dx)*.2 + var(--w)) calc(var(--rise)*-.2);animation-timing-function:cubic-bezier(.3,.18,.7,.82)}22%{opacity:calc(var(--o)*.55)}34%{opacity:var(--o)}45%{translate:calc(var(--dx)*.45 - var(--w)) calc(var(--rise)*-.45);animation-timing-function:cubic-bezier(.3,.18,.7,.82)}52%{opacity:calc(var(--o)*.7)}62%{opacity:var(--o)}72%{translate:calc(var(--dx)*.72 + var(--w)*.7) calc(var(--rise)*-.72);animation-timing-function:cubic-bezier(.3,.18,.7,.82)}100%{opacity:0;translate:var(--dx) calc(var(--rise)*-1);scale:.45}}
+.hs-emb{inset:-14% -48% 0;z-index:-1;-webkit-mask:radial-gradient(50% 55% at 50% 45%,#000 45%,rgba(0,0,0,.5) 72%,transparent 95%);mask:radial-gradient(50% 55% at 50% 45%,#000 45%,rgba(0,0,0,.5) 72%,transparent 95%)}
+/* phone glow: halo hugging the frame; lives in a box just big enough for the halo (a 3x box got tile-clipped while scrolling) so a vertical mask can keep the top and fade the bottom */
+.hs-glow{position:absolute;z-index:-1;inset:-60% -95%;pointer-events:none;-webkit-mask:linear-gradient(#000 41.8%,rgba(0,0,0,.45) 58.2%,rgba(0,0,0,.12) 69.1%,transparent 80%);mask:linear-gradient(#000 41.8%,rgba(0,0,0,.45) 58.2%,rgba(0,0,0,.12) 69.1%,transparent 80%)}
+.hs-glow::before,.hs-glow::after{content:"";position:absolute;top:29.55%;bottom:29.55%;left:34.83%;right:34.83%;border-radius:18%/8.5%}
+.hs-glow::before{box-shadow:0 0 12px 2px rgba(255,214,140,.34),0 0 26px 5px rgba(255,190,110,.26),0 0 46px 10px rgba(255,160,80,.19),0 0 72px 16px rgba(255,130,55,.13)}
+.hs-glow::after{box-shadow:0 0 105px 24px rgba(250,105,40,.085),0 0 145px 32px rgba(240,85,28,.05),0 0 195px 42px rgba(230,70,20,.028),0 0 255px 54px rgba(220,60,15,.014);translate:var(--gx,0px) var(--gy,0px);will-change:translate}
 .hs-ph>img{position:relative;z-index:1;display:block;width:100%;height:100%;filter:brightness(.9)}
 /* live screens inside the phone (Figma 6070:9308 home, 6070:8975 confirmed); shell screen hole measured from phone-shell.png */
 .hs-scr{position:absolute;z-index:0;left:6.95%;top:4.97%;width:86.02%;height:89.13%;border-radius:15.8%/7.25%;overflow:hidden;background:#050505}
 .hs-sc{position:absolute;inset:0;transform:translateX(102%);transition:transform .75s cubic-bezier(.22,1,.36,1),filter .75s ease;box-shadow:-24px 0 40px rgba(0,0,0,.55)}
 .hs-l{position:absolute;inset:0;background:var(--im) 0 0/100% 100% no-repeat}
 .hs-l,.hs-dlg,.hs-ring{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .5s ease}
-/* step 01 (Figma 6070:9308): the Upcoming list scrolls past PFL and Topuria and settles on Perry vs Danis */
+/* step 01 (Figma 6070:9308): the Upcoming list scrolls past PFL and Topuria and settles on Perry vs Nickal */
 .hs-s1 .s1-list{--im:url(img/screens/s1-list.jpg);bottom:auto;height:137.7%}
 .s1-hole{position:absolute;left:3.98%;top:55.37%;width:92.04%;height:8.81%;border-radius:4.3%/15%;background:#080808;visibility:hidden}
 .s1-scrim{position:absolute;left:0;right:0;top:85.13%;bottom:0;background:linear-gradient(rgba(8,8,8,0),rgba(8,8,8,.6) 30%,#080808 49%)}
@@ -1829,33 +1874,41 @@ footer .brand{color:#fff}
 @media (prefers-reduced-motion:reduce){.tp *{animation:none!important}}
 /* record book gets the spotlight */
 #u-records{padding-block:clamp(84px,9vw,130px)}
-/* PAGE TRANSITION (home <-> giveaway): an orange slash then a black panel with the fist wipe across.
+/* PAGE TRANSITION (home <-> giveaway): quick fade to black with a glitching fist.
    Leaving: panels slide in from the right, then we navigate. Arriving: the page starts covered and the panels slide off to the left. */
 .ptx{position:fixed;inset:0;z-index:200;pointer-events:none;visibility:hidden;overflow:hidden}
-.ptx i{position:absolute;top:-10%;bottom:-10%;left:-25%;right:-25%;transform:translateX(120%) skewX(-14deg)}
-.ptx .pt-o{background:linear-gradient(100deg,#ff2000,#ff4a26 40%,#ff7a52);box-shadow:0 0 80px rgba(255,74,38,.6)}
+/* soft: black fades in, the fist glitches (rgb split + slice jitter), black fades out on the next page. No hard wipes. */
+.ptx i{position:absolute;inset:0;opacity:0}
 .ptx .pt-k{background:#070707}
-.ptx b{position:absolute;left:50%;top:50%;width:84px;translate:-50% -50%;opacity:0;filter:drop-shadow(0 0 24px rgba(255,74,38,.8))}
-.ptx b img{display:block;width:100%;height:auto}
+.ptx .pt-o{background:radial-gradient(circle at 50% 50%,rgba(255,74,38,.22),transparent 38%)}
+.ptx b{position:absolute;left:50%;top:50%;width:76px;aspect-ratio:101.7/114.5;translate:-50% -50%;opacity:0}
+.ptx b img{display:block;width:100%;height:auto;position:relative}
+.ptx b::before,.ptx b::after{content:"";position:absolute;inset:0;-webkit-mask:url(img/fist.svg) center/contain no-repeat;mask:url(img/fist.svg) center/contain no-repeat;mix-blend-mode:screen;opacity:.85}
+.ptx b::before{background:#ff3a14}.ptx b::after{background:#30d5ff;opacity:.55}
 html.pt-out .ptx,html.pt-in .ptx{visibility:visible;pointer-events:auto}
-html.pt-out .ptx .pt-o{animation:ptIn .5s cubic-bezier(.7,0,.25,1) forwards}
-html.pt-out .ptx .pt-k{animation:ptIn .5s .09s cubic-bezier(.7,0,.25,1) forwards}
-html.pt-out .ptx b{animation:ptLogo .3s .4s ease-out forwards}
-html.pt-in .ptx i{transform:translateX(0) skewX(-14deg)}
-html.pt-in .ptx b{opacity:1;scale:1}
-html.pt-in .ptx .pt-k{animation:ptOut .6s .18s cubic-bezier(.7,0,.25,1) forwards}
-html.pt-in .ptx .pt-o{animation:ptOut .6s .28s cubic-bezier(.7,0,.25,1) forwards}
-html.pt-in .ptx b{animation:ptLogoOut .25s .05s ease-in forwards}
-html.pt-in .ptx{animation:ptDone 0s .9s forwards}
-@keyframes ptIn{from{transform:translateX(120%) skewX(-14deg)}to{transform:translateX(0) skewX(-14deg)}}
-@keyframes ptOut{from{transform:translateX(0) skewX(-14deg)}to{transform:translateX(-125%) skewX(-14deg)}}
-@keyframes ptLogo{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
-@keyframes ptLogoOut{to{opacity:0;scale:1.25}}
+html.pt-out .ptx i{animation:ptFade .22s ease-out forwards}
+html.pt-out .ptx b{animation:ptShow .06s .12s linear forwards}
+html.pt-out .ptx b img{animation:ptGl .3s .12s steps(1) both}
+html.pt-out .ptx b::before{animation:ptR .3s .12s steps(1) both}
+html.pt-out .ptx b::after{animation:ptC .3s .12s steps(1) both}
+html.pt-in .ptx i,html.pt-in .ptx b{opacity:1}
+html.pt-in .ptx b img{animation:ptGl .3s steps(1) both}
+html.pt-in .ptx b::before{animation:ptR .3s steps(1) both}
+html.pt-in .ptx b::after{animation:ptC .3s steps(1) both}
+html.pt-in .ptx b{animation:ptHide .2s .26s ease-in forwards}
+html.pt-in .ptx i{animation:ptHide .34s .3s ease-out forwards}
+html.pt-in .ptx{animation:ptDone 0s .7s forwards}
+@keyframes ptFade{to{opacity:1}}
+@keyframes ptShow{to{opacity:1}}
+@keyframes ptHide{to{opacity:0}}
+@keyframes ptGl{0%{clip-path:inset(0 0 62% 0);translate:-6px 0}15%{clip-path:inset(40% 0 22% 0);translate:5px 0}30%{clip-path:inset(0);translate:0}45%{clip-path:inset(70% 0 0 0);translate:-4px 0}60%{clip-path:inset(12% 0 55% 0);translate:3px 0}75%,100%{clip-path:inset(0);translate:0}}
+@keyframes ptR{0%{translate:5px -1px}20%{translate:-4px 2px}40%{translate:3px 0}60%{translate:-2px -1px}80%,100%{translate:0;opacity:0}}
+@keyframes ptC{0%{translate:-5px 1px}20%{translate:4px -2px}40%{translate:-3px 0}60%{translate:2px 1px}80%,100%{translate:0;opacity:0}}
 @keyframes ptDone{to{visibility:hidden;pointer-events:none}}
 </style>
 </head>
 <body>
-<div class="ptx" aria-hidden="true"><i class="pt-o"></i><i class="pt-k"></i><b><img src="img/mark.png" alt=""></b></div>
+<div class="ptx" aria-hidden="true"><i class="pt-o"></i><i class="pt-k"></i><b><img src="img/fist.svg" alt=""></b></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lit" x="-20%" y="-30%" width="140%" height="170%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3.3" result="blur"/><feOffset in="blur" dy="1" result="low"/><feFlood flood-color="#ff4a26" flood-opacity="0.4"/><feComposite in2="low" operator="in" result="glow"/><feOffset in="SourceAlpha" dy="0.75" result="down"/><feComposite in="SourceAlpha" in2="down" operator="out" result="edge"/><feFlood flood-color="#fff" flood-opacity="0.38"/><feComposite in2="edge" operator="in" result="hair"/><feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="hair"/></feMerge></filter></svg>
 
 <nav class="review" aria-label="Design review: pick a page" hidden>
@@ -1868,7 +1921,7 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
 <div id="page-global">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#global"><img src="img/mark.png" alt="">FIGHT</a>
+    <a class="brand" href="#global"><img src="img/fist.svg" alt="">FIGHT</a>
     <div class="nav-links"><a href="#g-what">What is Fight</a><a href="#g-markets">Markets</a><a href="#g-live">Live</a><a href="#g-rewards">Rewards</a></div>
     <div class="nav-cta"><a class="btn btn-dark btn-sm hide-sm" href="#g-join">Sign in</a><a class="btn btn-primary btn-sm" href="#g-join">Get started</a></div>
   </div>
@@ -1888,7 +1941,7 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
     <div class="browser appshot" aria-label="The Fight web app">
       <div class="browser-bar"><i></i><i></i><i></i><span>fightapp.com</span></div>
       <div class="app">
-        <div class="app-nav"><img src="img/mark.png" alt=""><span class="on">Home</span><span>Events</span><span>Record book</span><span>Feed</span><span>Leaderboard</span><span>Rewards</span></div>
+        <div class="app-nav"><img src="img/fist.svg" alt=""><span class="on">Home</span><span>Events</span><span>Record book</span><span>Feed</span><span>Leaderboard</span><span>Rewards</span></div>
         <div class="app-feat">
           <img class="l" src="img/f-richardson.png" alt=""><img class="r" src="img/f-oxendine.png" alt="">
           <div class="af-top"><span class="tag"><span class="dot"></span>TONIGHT</span><span class="mono">$19.4K VOL</span></div>
@@ -2012,7 +2065,7 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
   </div>
 </section>
 <footer><div class="wrap">
-  <div class="foot-top"><a class="brand" href="#global"><img src="img/mark.png" alt="">FIGHT</a><div class="foot-links"><a href="#g-what">What is Fight</a><a href="#g-rewards">Rewards</a><a href="#g-join">Rules</a><a href="#g-join">Terms</a><a href="#g-join">Privacy</a></div></div>
+  <div class="foot-top"><a class="brand" href="#global"><img src="img/fist.svg" alt="">FIGHT</a><div class="foot-links"><a href="#g-what">What is Fight</a><a href="#g-rewards">Rewards</a><a href="#g-join">Rules</a><a href="#g-join">Terms</a><a href="#g-join">Privacy</a></div></div>
   <p class="legal">Markets are not available in every region. Prices and volumes shown are examples from Nov 20, 2026. [Regional and legal copy pending review.]</p>
 </div></footer>
 </div>
@@ -2021,7 +2074,7 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
 <div id="page-us" hidden>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#us"><img src="img/mark.png" alt="">FIGHT APP</a>
+    <a class="brand" href="#us"><img src="img/fist.svg" alt="">FIGHT APP</a>
     <div class="nav-links"><a href="#u-how">How it works</a><a href="#u-tip">Tipping</a><a href="#u-records">Record book</a></div>
     <div class="nav-cta"><span class="region">US</span><a class="btn btn-primary btn-sm" href="#u-get">Get the app</a></div>
   </div>
@@ -2044,7 +2097,7 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
       </div>
     </div>
     <div class="hero-slot" aria-hidden="true"><i class="hs-floor"></i><div class="hero-mph"></div></div>
-    <div class="hero-pair"><div class="hero-drop" aria-hidden="true"></div><div class="hero-floor" aria-hidden="true"><svg viewBox="0 0 1000 1250"><defs><linearGradient id="flDrop" gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="1240"><stop offset="0" stop-color="#ff4a26" stop-opacity=".3"/><stop offset=".45" stop-color="#ff4a26" stop-opacity=".1"/><stop offset="1" stop-color="#ff4a26" stop-opacity="0"/></linearGradient><filter id="flDropBlur" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="22"/></filter><radialGradient id="flFill"><stop offset="0" stop-color="#ff4a26" stop-opacity=".05"/><stop offset=".7" stop-color="#ff4a26" stop-opacity=".02"/><stop offset="1" stop-color="#ff4a26" stop-opacity="0"/></radialGradient><filter id="flGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter></defs><polygon points="298,10 702,10 990,298 990,702 702,990 298,990 10,702 10,298" fill="url(#flFill)" stroke="#ff4a26" stroke-opacity=".18" stroke-width="8" filter="url(#flGlow)"/><polygon points="298,10 702,10 990,298 990,702 702,990 298,990 10,702 10,298" fill="none" stroke="#ff7a52" stroke-opacity=".38" stroke-width="2"/><polygon points="339,110 661,110 890,339 890,661 661,890 339,890 110,661 110,339" fill="none" stroke="#ff4a26" stroke-opacity=".09" stroke-width="2"/></svg></div><figure class="hph hph-l"><img src="img/hero-phone-l.png" loading="lazy" width="472" height="1236" alt="Fight App home screen with upcoming fights" fetchpriority="high"><div class="hs-fx" aria-hidden="true"><div class="sparks"></div><div class="hs-smoke"><i></i><i></i><i></i><i></i></div></div></figure><figure class="hph hph-r"><img src="img/hero-phone-r.png" loading="lazy" width="493" height="1290" alt="Fight App fight screen: Mike Perry vs Dillon Danis" fetchpriority="high"><div class="hs-fx" aria-hidden="true"><div class="sparks"></div><div class="hs-smoke"><i></i><i></i><i></i><i></i></div></div></figure></div>
+    <div class="hero-pair"><div class="hero-drop" aria-hidden="true"></div><div class="hero-floor" aria-hidden="true"><svg viewBox="0 0 1000 1250"><defs><linearGradient id="flDrop" gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="1240"><stop offset="0" stop-color="#ff4a26" stop-opacity=".3"/><stop offset=".45" stop-color="#ff4a26" stop-opacity=".1"/><stop offset="1" stop-color="#ff4a26" stop-opacity="0"/></linearGradient><filter id="flDropBlur" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="22"/></filter><radialGradient id="flFill"><stop offset="0" stop-color="#ff4a26" stop-opacity=".05"/><stop offset=".7" stop-color="#ff4a26" stop-opacity=".02"/><stop offset="1" stop-color="#ff4a26" stop-opacity="0"/></radialGradient><filter id="flGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter></defs><polygon points="298,10 702,10 990,298 990,702 702,990 298,990 10,702 10,298" fill="url(#flFill)" stroke="#ff4a26" stroke-opacity=".18" stroke-width="8" filter="url(#flGlow)"/><polygon points="298,10 702,10 990,298 990,702 702,990 298,990 10,702 10,298" fill="none" stroke="#ff7a52" stroke-opacity=".38" stroke-width="2"/><polygon points="339,110 661,110 890,339 890,661 661,890 339,890 110,661 110,339" fill="none" stroke="#ff4a26" stroke-opacity=".09" stroke-width="2"/></svg></div><figure class="hph hph-l"><img src="img/hero-phone-l.png" loading="lazy" width="472" height="1236" alt="Fight App home screen with upcoming fights" fetchpriority="high"><div class="hs-fx" aria-hidden="true"><div class="sparks"></div><div class="hs-smoke"><i></i><i></i><i></i><i></i></div></div></figure><figure class="hph hph-r"><img src="img/hero-phone-r.png" loading="lazy" width="493" height="1290" alt="Fight App fight screen: Mike Perry vs Bo Nickal" fetchpriority="high"><div class="hs-fx" aria-hidden="true"><div class="sparks"></div><div class="hs-smoke"><i></i><i></i><i></i><i></i></div></div></figure></div>
     <div hidden id="scrFight"></div><div hidden id="scrParlay"></div><!-- drawPhones() still writes here -->
   </div>
 </header>
@@ -2062,9 +2115,9 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
       </div>
       <div class="hs-stick"><div class="sparks soft hs-sp" aria-hidden="true"></div><div class="hs-tilt"><div class="hs-ph"><span class="hs-num" aria-hidden="true"><span class="z">0</span><span class="d">1</span></span><span class="hs-side" aria-hidden="true"></span><div class="hs-scr" aria-hidden="true">
         <div class="hs-sc hs-s1"><div class="hs-l s1-list"><span class="s1-glow"></span><span class="s1-hole"></span></div><span class="s1-scrim"></span><img class="s1-tb" src="img/screens/s1-tabbar.png" width="1488" height="260" alt=""><span class="swipefx"></span></div>
-        <div class="hs-sc hs-s2"><div class="hs-l bg"></div><span class="s2-ev">MAIN EVENT</span><div class="s2-pt pb"><img src="img/screens/s2-danis.png" width="1086" height="1448" alt="" loading="lazy"></div><div class="s2-pt pa"><img src="img/screens/s2-mike.png" width="400" height="533" alt="" loading="lazy"></div><div class="s2-nm nb"><b>DILLON DANIS</b><i></i></div><div class="s2-nm na"><b>MIKE PERRY</b><i></i></div><img class="s2-bt bb" src="img/screens/s2-blue.png" width="746" height="316" alt="" loading="lazy"><img class="s2-bt ba" src="img/screens/s2-red.png" width="746" height="316" alt="" loading="lazy"></div>
+        <div class="hs-sc hs-s2"><div class="hs-l bg"></div><span class="s2-ev">MAIN EVENT</span><div class="s2-pt pb"><img src="img/nickal.webp" width="1024" height="1536" alt="" loading="lazy"></div><div class="s2-pt pa"><img src="img/screens/s2-mike.png" width="400" height="533" alt="" loading="lazy"></div><div class="s2-nm nb"><b>BO NICKAL</b><i></i></div><div class="s2-nm na"><b>MIKE PERRY</b><i></i></div><img class="s2-bt bb" src="img/screens/s2-blue.png" width="746" height="316" alt="" loading="lazy"><img class="s2-bt ba" src="img/screens/s2-red.png" width="746" height="316" alt="" loading="lazy"></div>
         <div class="hs-sc hs-s3"><div class="hs-slip"><div class="hs-l fbg"></div><div class="hs-l bg"></div><span class="hs-cov"></span><div class="hs-trk"><span class="hs-fill"></span><div class="hs-tw"><span class="hs-trail"></span><div class="hs-l hs-thumb"></div></div></div></div><div class="ok-wrap"><div class="hs-l ok bg2"></div><div class="hs-dbox"><img class="hs-dlg" src="img/screens/s3-dialog.png" width="804" height="878" alt="" loading="lazy"><span class="hs-chcov"></span><span class="hs-chk"></span><span class="hs-burst"></span></div><span class="hs-ring"></span><span class="hs-tkcov"></span></div></div>
-      </div><img src="img/screens/phone-shell.png" width="1180" height="2475" alt=""><span class="hs-glare" aria-hidden="true"></span><span class="hs-rim" aria-hidden="true"></span><div class="sparks hs-front" aria-hidden="true"></div><div class="hs-pop" aria-hidden="true"><div class="hs-pw pw1"><div class="hs-pi"></div></div><span class="tapfx t1"><i></i></span><div class="hs-pw pw2"><div class="hs-pi"><div class="rbtn"><span class="rpat"></span><b>66.7%</b><small>$10 WINS $15</small><span class="rbig"><b>66.7%</b><small>$10 WINS $15</small></span></div><span class="tapfx t2"><i></i></span></div></div><div class="hs-pw pw4"><div class="hs-pk"><div class="hs-l pkbg"></div><span class="hs-c10"></span><span class="hs-amt"></span><span class="tapfx t3"><i></i></span><div class="hs-slw"><div class="sl"><i class="fill"></i><span class="lbl">SLIDE TO PLACE PREDICTION  ›</span><span class="th"><img src="img/parlay/thumb.svg" width="92" height="86" alt=""></span></div></div></div></div><div class="hs-pw pw3s"><img class="k2" src="img/tickets/single-method.png" width="744" height="341" alt="" loading="lazy"><img class="k1" src="img/tickets/single-live.png" width="744" height="341" alt="" loading="lazy"></div><div class="hs-pw pw3"><div class="hs-pi"></div></div></div></div></div></div>
+      </div><img src="img/screens/phone-shell.png" width="1180" height="2475" alt=""><span class="hs-glare" aria-hidden="true"></span><span class="hs-rim" aria-hidden="true"></span><span class="hs-ring" aria-hidden="true"><i></i></span><span class="hs-top" aria-hidden="true"></span><span class="hs-beam" aria-hidden="true"><i></i></span><span class="hs-glow" aria-hidden="true"></span><div class="sparks embers hs-emb" aria-hidden="true"></div><div class="sparks hs-front" aria-hidden="true"></div><div class="hs-pop" aria-hidden="true"><div class="hs-pw pw1"><div class="hs-pi"></div></div><span class="tapfx t1"><i></i></span><div class="hs-pw pw2"><div class="hs-pi"><div class="rbtn"><span class="rpat"></span><b>66.7%</b><small>$10 WINS $15</small><span class="rbig"><b>66.7%</b><small>$10 WINS $15</small></span></div><span class="tapfx t2"><i></i></span></div></div><div class="hs-pw pw4"><div class="hs-pk"><div class="hs-l pkbg"></div><span class="hs-c10"></span><span class="hs-amt"></span><span class="tapfx t3"><i></i></span><div class="hs-slw"><div class="sl"><i class="fill"></i><span class="lbl">SLIDE TO PLACE PREDICTION  ›</span><span class="th"><img src="img/parlay/thumb.svg" width="92" height="86" alt=""></span></div></div></div></div><div class="hs-pw pw3s"><img class="k2" src="img/tickets/single-method.png" width="744" height="341" alt="" loading="lazy"><img class="k1" src="img/tickets/single-live.png" width="744" height="341" alt="" loading="lazy"></div><div class="hs-pw pw3"><div class="hs-pi"></div></div></div></div></div></div>
     </div>
   </div>
 </section>
@@ -2129,7 +2182,7 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
   </div>
 </section>
 <footer><div class="wrap">
-  <div class="foot-top"><a class="brand" href="#us"><img src="img/mark.png" alt="">FIGHT APP</a><div class="foot-links"><a href="#u-how">How it works</a><a href="#u-get">Terms</a><a href="#u-get">Privacy</a><a href="#u-get">Responsible play</a></div></div>
+  <div class="foot-top"><a class="brand" href="#us"><img src="img/fist.svg" alt="">FIGHT APP</a><div class="foot-links"><a href="#u-how">How it works</a><a href="#u-get">Terms</a><a href="#u-get">Privacy</a><a href="#u-get">Responsible play</a></div></div>
   <div class="foot-bot"><p class="legal">Available in most US states; not available in Nevada. Event contracts are offered through a regulated exchange partner. Age and location requirements apply. Screens and prices shown are examples. [Partner disclosure, state list and age copy pending legal review.]</p><span class="copy">© 2026 Fight App</span></div>
 </div>
 </footer>
@@ -2141,7 +2194,7 @@ html.pt-in .ptx{animation:ptDone 0s .9s forwards}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const LOGO='img/mark.png';
+const LOGO='img/fist.svg';
 
 /* ---------- smooth scroll (Lenis, from the first frame) ---------- */
 const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1,touchMultiplier:1.2}):null;
@@ -2182,14 +2235,21 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 })();
 
 /* ---------- US hero sparks (90; phones show the first 45) ---------- */
-(function(){const r=(a,b)=>a+Math.random()*(b-a);let h='';for(let i=0;i<44;i++){const d=r(3,7),s=r(2,5).toFixed(1);h+='<i style="left:'+r(0,100).toFixed(1)+'%;bottom:'+r(-5,40).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+d.toFixed(1)+'s;animation-delay:-'+r(0,d).toFixed(1)+'s;--dx:'+Math.round(r(-160,140))+'px;--rise:'+Math.round(r(70,130))+'cqh;--o:'+r(.3,.65).toFixed(2)+'"></i>'}$('#usSparks').innerHTML=h})();
+/* US hero embers (ref: team preview home): motion-blurred streaks rising up-right, a few soft bokeh, fine dust; translate+opacity only */
+(function(){const el=$("#usSparks");if(!el)return;const r=(a,b)=>a+Math.random()*(b-a),H=Math.max(400,el.clientHeight||700);let h="";
+const add=(cls,n,o)=>{for(let i=0;i<n;i++){const d=r(o.d[0],o.d[1]),dx=r(o.dx[0],o.dx[1]),rise=r(o.rise[0],o.rise[1]),ang=Math.atan2(dx,rise*H/100)*180/Math.PI;
+h+="<i class=\""+cls+"\" style=\"left:"+r(-5,100).toFixed(1)+"%;bottom:"+r(-8,45).toFixed(1)+"%;"+o.sz()+"rotate:"+ang.toFixed(0)+"deg;animation-duration:"+d.toFixed(1)+"s;animation-delay:-"+r(0,d).toFixed(1)+"s;--dx:"+Math.round(dx)+"px;--w:"+Math.round(r(10,28)*(Math.random()<.5?-1:1))+"px;--rise:"+Math.round(rise)+"cqh;--o:"+r(o.o[0],o.o[1]).toFixed(2)+"\"></i>"}};
+add("em-s",26,{d:[2.2,4.2],dx:[60,260],rise:[70,120],o:[.55,.95],sz:()=>"width:"+r(1.4,2.4).toFixed(1)+"px;height:"+r(9,22).toFixed(0)+"px;"});
+add("em-b",7,{d:[6,10],dx:[30,140],rise:[30,60],o:[.18,.38],sz:()=>{const z=r(8,18).toFixed(0);return "width:"+z+"px;height:"+z+"px;"}});
+add("em-d",11,{d:[7,12],dx:[20,90],rise:[25,55],o:[.3,.6],sz:()=>{const z=r(1,1.8).toFixed(1);return "width:"+z+"px;height:"+z+"px;"}});
+el.innerHTML=h;el.classList.add("embers")})();
 /* sparks rising out of the smoke in front of the hero phones */(function(){const r=(a,b)=>a+Math.random()*(b-a);document.querySelectorAll('.hs-fx .sparks').forEach(el=>{let h='';for(let i=0;i<45;i++){const d=r(2.6,5.5),s=r(2,4.6).toFixed(1);h+='<i style="left:'+r(8,92).toFixed(1)+'%;bottom:'+r(0,22).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+d.toFixed(1)+'s;animation-delay:-'+r(0,d).toFixed(1)+'s;--dx:'+Math.round(r(-90,90))+'px;--rise:'+Math.round(r(35,80))+'cqh;--o:'+r(.45,.9).toFixed(2)+'"></i>'}el.innerHTML=h})})();
 
 /* soft background sparks for the Parlays section */
 (function(){const r=(a,b)=>a+Math.random()*(b-a);let h='';for(let i=0;i<40;i++){const d=r(9,16),s=r(1,2).toFixed(1);h+='<i style="left:'+r(0,100).toFixed(1)+'%;bottom:'+r(-5,50).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+d.toFixed(1)+'s;animation-delay:-'+r(0,d).toFixed(1)+'s;--dx:'+Math.round(r(-20,20))+'px;--rise:'+Math.round(r(40,80))+'cqh;--o:'+r(.15,.35).toFixed(2)+'"></i>'}const ps=$('#parlaySparks');if(ps)ps.innerHTML=h})();
 
 /* ---------- US ticker ---------- */
-const UTK=[['UFC FN','Perry vs Danis','Live now',1],['UFC 327','Topuria vs Tsarukyan','Sat · 10PM ET'],['UFC FN','Sandhagen vs Nurmagomedov','Fri · 9PM ET'],['UFC FN','Whittaker vs Wallace','Sat · 7PM ET'],['UFC 328','Pereira vs Ankalaev','Sat · 10PM ET']];
+const UTK=[['UFC FN','Perry vs Nickal','Live now',1],['UFC 327','Topuria vs Tsarukyan','Sat · 10PM ET'],['UFC FN','Sandhagen vs Nurmagomedov','Fri · 9PM ET'],['UFC FN','Whittaker vs Wallace','Sat · 7PM ET'],['UFC 328','Pereira vs Ankalaev','Sat · 10PM ET']];
 const uRow=UTK.map(t=>'<span class="ut'+(t[3]?' live':'')+'"><span class="lg">'+t[0]+'</span>'+t[1]+'<span class="d">'+t[2]+'</span></span><i class="us-sep" aria-hidden="true"></i>').join('');
 $('#usTicker').innerHTML=uRow.repeat(4);
 
@@ -2477,7 +2537,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 
 /* ---------- Fights: fight-card schedule ---------- */
 (function(){const root=document.getElementById('fcal');if(!root)return;
-  const E=[['Tonight','Live now','UFC FN','Perry vs Danis','mma',1],['Sat','10PM ET','UFC 327','Topuria vs Tsarukyan','mma'],['Fri','9PM ET','UFC FN','Sandhagen vs Nurmagomedov','mma'],['Sat','7PM ET','UFC FN','Whittaker vs Wallace','mma'],['Sat','10PM ET','UFC 328','Pereira vs Ankalaev','mma']];
+  const E=[['Tonight','Live now','UFC FN','Perry vs Nickal','mma',1],['Sat','10PM ET','UFC 327','Topuria vs Tsarukyan','mma'],['Fri','9PM ET','UFC FN','Sandhagen vs Nurmagomedov','mma'],['Sat','7PM ET','UFC FN','Whittaker vs Wallace','mma'],['Sat','10PM ET','UFC 328','Pereira vs Ankalaev','mma']];
   root.innerHTML=E.map(e=>'<div class="fc-row" role="listitem"><div class="fc-when'+(e[5]?' live':'')+'"><b>'+e[0]+'</b><small>'+e[1]+'</small></div><span class="fc-lg">'+e[2]+'</span><span class="fc-t">'+e[3]+'</span><svg class="fc-go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>').join('');
 })();
 
@@ -2612,11 +2672,54 @@ if(!reduce){setInterval(mTick,1000);setInterval(()=>chat(Math.random()<.3),1700)
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[data-pt]');if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
     e.preventDefault();try{sessionStorage.setItem('pt','1')}catch(_){}
-    h.classList.remove('pt-in');h.classList.add('pt-out');setTimeout(()=>{location.href=a.href},620);
+    h.classList.remove('pt-in');h.classList.add('pt-out');setTimeout(()=>{location.href=a.href},430);
   });
   /* coming back via the back button restores this page from cache still covered: uncover it */
   addEventListener('pageshow',e=>{if(e.persisted)h.classList.remove('pt-out','pt-in')});
 })();
 </script>
+<style>
+/* giveaway banner: mini version of giveaway.html (fighters on the edges, centered copy + countdown), slides in bottom-right on entry */
+.gwb{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:95;width:400px;height:236px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 92px;border-radius:20px;background:radial-gradient(70% 60% at 50% 0%,rgba(255,74,38,.3),transparent 70%),radial-gradient(90% 70% at 50% 110%,rgba(255,74,38,.18),transparent 70%),#0b0807;box-shadow:0 22px 56px rgba(0,0,0,.65),0 0 48px -8px rgba(255,74,38,.4);color:#fff;text-decoration:none;opacity:0;transform:translateY(28px) scale(.97);pointer-events:none;transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.gwb.in{opacity:1;transform:none;pointer-events:auto}
+.gwb-f{position:absolute;z-index:-1;bottom:0;width:150px;height:100%;object-fit:cover;object-position:50% 4%;mix-blend-mode:lighten;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent);pointer-events:none}
+.gwb-fl{left:-34px}.gwb-fr{right:-34px}
+.gwb-ch{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 9px;border-radius:99px;background:rgba(255,74,38,.14);box-shadow:inset 0 0 0 1px rgba(255,74,38,.4);font-family:var(--f-ui);font-weight:700;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffb3a3;white-space:nowrap}
+.gwb-ch i{width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.gwb-t{margin:9px 0 0;font-family:var(--f-disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:25px;line-height:.92;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.gwb-t span{color:var(--orange)}
+.gwb-cd{display:flex;gap:5px;margin-top:10px}
+.gwb-cd span{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 0 3px;border-radius:7px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.gwb-cd b{font-family:var(--f-disp);font-weight:900;font-size:14px;line-height:1}
+.gwb-cd small{font-family:var(--f-ui);font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3,#888);margin-top:2px}
+.gwb-go{margin-top:11px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 16px;border-radius:9px;background:linear-gradient(180deg,#ff5a36,#e3391a);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px -4px rgba(255,74,38,.6);font-family:var(--f-ui);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:filter .2s}
+.gwb:hover .gwb-go{filter:brightness(1.1)}
+.gwb-x{position:absolute;top:9px;right:9px;z-index:2;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#ccc;font-size:15px;line-height:1;cursor:pointer}
+.gwb-x:hover{background:rgba(255,255,255,.16);color:#fff}
+@media (max-width:640px){
+  .gwb{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;height:178px;padding:10px 82px;border-radius:16px}
+  .gwb-f{width:120px}.gwb-fl{left:-30px}.gwb-fr{right:-30px}
+  .gwb-t{font-size:19px;margin-top:7px}.gwb-cd{margin-top:7px}.gwb-cd span{min-width:28px}.gwb-cd b{font-size:12px}
+  .gwb-go{height:26px;margin-top:8px;font-size:10px;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){.gwb{transition:opacity .3s ease;transform:none}}
+</style>
+<a class="gwb" href="giveaway.html" data-pt aria-label="Giveaway: win $2,000 plus Fight Night tickets. Enter free.">
+  <img class="gwb-f gwb-fl" src="img/perry.webp" alt="" loading="lazy"><img class="gwb-f gwb-fr" src="img/nickal.webp" alt="" loading="lazy">
+  <span class="gwb-ch"><i></i>Giveaway · Free to enter</span>
+  <span class="gwb-t">Win $2,000 +<br><span>Fight Night<br>Tickets</span></span>
+  <span class="gwb-cd" aria-hidden="true"><span><b>--</b><small>Days</small></span><span><b>--</b><small>Hrs</small></span><span><b>--</b><small>Min</small></span></span>
+  <span class="gwb-go">Enter free →</span>
+  <button class="gwb-x" type="button" aria-label="Close">×</button>
+</a>
+<script>(()=>{const b=document.querySelector(".gwb");if(!b)return;
+try{if(sessionStorage.getItem("gwb-x"))return b.remove()}catch(e){}
+const END=new Date("2027-01-15T23:59:59-05:00").getTime(),c=b.querySelectorAll(".gwb-cd b"),p=n=>String(n).padStart(2,"0");
+const tick=()=>{let s=Math.max(0,Math.floor((END-Date.now())/1000));c[0].textContent=p(Math.floor(s/86400));c[1].textContent=p(Math.floor(s%86400/3600));c[2].textContent=p(Math.floor(s%3600/60))};
+tick();const iv=setInterval(tick,30000);
+setTimeout(()=>b.classList.add("in"),1400);
+b.querySelector(".gwb-x").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();b.classList.remove("in");clearInterval(iv);try{sessionStorage.setItem("gwb-x","1")}catch(_){}setTimeout(()=>b.remove(),700)});})();</script>
+<script>/* phone light rays drift sideways a little as you scroll (capped); the phone glow sways a few px (parallax) */(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let L=null,G=null,q=0;const run=()=>{q=0;if(!L||!L.length)L=document.querySelectorAll(".hs-beam>i");if(!G||!G.length)G=document.querySelectorAll(".hs-glow");const gy=Math.sin(scrollY/520)*16,gx=Math.cos(scrollY/760)*10;for(const g of G){g.style.setProperty("--gx",gx.toFixed(1)+"px");g.style.setProperty("--gy",gy.toFixed(1)+"px")}const x=Math.min(scrollY*.025,70),o=(1-Math.min(scrollY/900,1)*.75).toFixed(2);for(const el of L){el.style.transform="translate3d("+x.toFixed(1)+"px,0,0)";el.style.opacity=o}};addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});setTimeout(()=>{L=null;G=null;run()},1500)})();</script>
+<script>/* fill the ember clusters behind the phone(s) */(()=>{const r=(a,b)=>a+Math.random()*(b-a);const fill=el=>{if(el.childElementCount)return;const H=Math.max(300,el.clientHeight||700);let h="";for(let i=0;i<30;i++){const st=i<23,d=st?r(1.5,2.8):r(3.8,6),dx=st?r(30,150):r(15,60),rise=st?r(45,85):r(25,45),ang=Math.atan2(dx,rise*H/100)*180/Math.PI;h+="<i class=\""+(st?"em-s":"em-d")+"\" style=\"left:"+(i%2?r(4,32):r(66,94)).toFixed(1)+"%;bottom:"+r(0,70).toFixed(1)+"%;"+(st?"width:"+r(1.7,2.7).toFixed(1)+"px;height:"+r(10,22).toFixed(0)+"px;":"width:2px;height:2px;")+"rotate:"+ang.toFixed(0)+"deg;animation-duration:"+d.toFixed(1)+"s;animation-delay:-"+r(0,d).toFixed(1)+"s;--dx:"+Math.round(dx)+"px;--w:"+Math.round(r(8,22)*(Math.random()<.5?-1:1))+"px;--rise:"+Math.round(rise)+"cqh;--o:"+r(.5,.9).toFixed(2)+"\"></i>"}el.innerHTML=h};const go=()=>document.querySelectorAll(".hs-emb").forEach(fill);go();setTimeout(go,1200)})();</script>
 </body>
 </html>
