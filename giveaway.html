@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Win $2,000 + UFC Fight Night Tickets · Fight App Giveaway</title>
-<meta name="description" content="Win $2,000 and two tickets to Mike Perry's return or Bo Nickal's UFC Fight Night. Free to enter.">
+<meta name="description" content="Win $2,000 and two tickets to Mike Perry's return, Bo Nickal's UFC Fight Night or Anthony Pettis at the IPBL. Free to enter.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png?v=3">
 <link rel="apple-touch-icon" href="img/icon-512.png?v=3">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Win $2,000 + UFC Fight Night Tickets · Fight App">
-<meta property="og:description" content="Win $2,000 and two tickets to a UFC Fight Night. Free to enter.">
-<meta property="og:image" content="img/og.png?v=3">
+<meta property="og:title" content="Win $2,000 + Fight Night Tickets · Fight App">
+<meta property="og:description" content="Win $2,000 and two tickets to see Mike Perry, Bo Nickal or Anthony Pettis fight. Free to enter.">
+<meta property="og:image" content="img/og-giveaway.jpg?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="img/og.png?v=3">
+<meta name="twitter:image" content="img/og-giveaway.jpg?v=4">
 <script>/* page transition: arriving from the other landing starts covered; the fist acts as a loader until the page has loaded */try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.documentElement,t0=Date.now();h.classList.add('pt-in');let done=0;const ready=()=>{if(done)return;done=1;setTimeout(()=>h.classList.add('pt-ready'),Math.max(0,350-(Date.now()-t0)))};addEventListener('load',ready);setTimeout(ready,4000)}}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600;700&display=swap">
@@ -145,32 +145,43 @@ footer .brand{color:#fff}
 .sparks.soft>i{box-shadow:0 0 4px 1px rgba(255,74,38,.55),0 0 10px 2px rgba(255,74,38,.18)}
 /*BASE-END*/
 /* ===================== GIVEAWAY ===================== */
+/* Retina desktop: shrink everything to 90% like browser zoom (same rule as the home). Full-screen vh are divided by --z */
+:root{--z:1}
+@media (min-resolution:2dppx) and (min-width:1000px) and (max-width:1800px){:root{--z:.9}html{zoom:var(--z)}}
 .gw-hero{position:relative;overflow:hidden;isolation:isolate}
 .gw-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/hero-bg.png) center top/cover no-repeat;opacity:.95}
 .gw-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 45%,rgba(255,74,38,.10),transparent 70%),linear-gradient(0deg,var(--bg),transparent 30%)}
-.gw-hero{min-height:calc(100vh - 68px)}
-.gw-hero .wrap{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;min-height:calc(100vh - 68px);align-content:center;padding-block:40px}
-.gw-hero .g-copy{align-items:center;max-width:900px;gap:20px}
-.gw-hero .cta-row{justify-content:center}
+.gw-hero{min-height:calc(100vh / var(--z,1) - 68px)}
+.gw-hero .wrap{position:relative;z-index:1;display:grid;justify-items:start;text-align:left;min-height:calc(100vh / var(--z,1) - 68px);align-content:center;padding-block:40px}
+.gw-hero .g-copy{align-items:flex-start;max-width:600px;gap:20px}
+.gw-hero .cta-row{justify-content:flex-start}
 .gw-hero h1{font-size:clamp(40px,7vw,84px);line-height:.9}
 .gw-hero h1 .o{white-space:nowrap}
-.gw-hero .lede{margin-inline:auto;max-width:60ch}
+.gw-hero .lede{margin-inline:0;max-width:52ch}
+.gw-hero .cd{align-items:flex-start}
+.gw-hero .chip-or{align-self:flex-start}
 .lede b{color:var(--fg);font-weight:700}
 .chip-or{background:rgba(255,74,38,.12);box-shadow:inset 0 0 0 1px rgba(255,74,38,.35);color:#ffb3a3;align-self:center}
 .chip-or .dot{background:var(--orange)}
 
 /* fighters: photos + edge mask copied from fightapp.com/giveaway (.fighter) */
-.hf{position:absolute;bottom:0;top:40px;width:auto;max-width:46vw;aspect-ratio:1024/1536;height:calc(100% - 40px);object-fit:cover;object-position:top;z-index:0;pointer-events:none;mix-blend-mode:lighten;--fm:linear-gradient(to bottom,transparent 0%,#000 5%,#000 78%,transparent 99%),linear-gradient(var(--fade-to,to right),transparent 0%,#000 4%,#000 74%,transparent 100%);-webkit-mask-image:var(--fm);mask-image:var(--fm);-webkit-mask-composite:source-in;mask-composite:intersect}
-.hf-l{left:max(-4vw,calc(50% - 980px))}
-.hf-r{right:max(-4vw,calc(50% - 980px));--fade-to:to left}
-.hf-tag{position:absolute;z-index:1;bottom:26%;display:flex;flex-direction:column;gap:8px;font-family:var(--f-ui);text-transform:uppercase;pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hf-grp{position:absolute;z-index:0;bottom:0;right:max(-3vw,calc(50% - 960px));height:min(calc(100% - 40px),50vw,calc((50vw - max(-3vw,50vw - 960px) + 80px) * 6 / 7));aspect-ratio:7/6;pointer-events:none}
+.hf{position:absolute;bottom:0;height:90%;width:auto;aspect-ratio:1024/1536;object-fit:cover;object-position:top;--fm:linear-gradient(var(--fade-to,to right),transparent 0%,#000 var(--fa,4%),#000 var(--fb,74%),transparent 100%);-webkit-mask-image:var(--fm);mask-image:var(--fm)}
+.hf-c{-webkit-mask-image:none;mask-image:none}
+.hf-imgs{position:absolute;inset:0;--vm:linear-gradient(#000 60%,rgba(0,0,0,.55) 80%,transparent 94%);-webkit-mask-image:var(--vm);mask-image:var(--vm)}
+/* soft blur over the waist so the shorts logos are not legible, without a hard cut */
+.hf-imgs::after{content:"";position:absolute;z-index:5;left:0;right:0;top:66%;bottom:0;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);pointer-events:none}
+.hf-l{left:0;z-index:1;filter:brightness(.9);--fb:70%}
+.hf-r{right:0;z-index:1;filter:brightness(.9);--fade-to:to left;--fb:70%}
+.hf-c{left:50%;translate:-50% 0;z-index:2;height:94%;--fa:0%;--fb:100%}
+.hf-tags{position:absolute;z-index:3;left:0;right:0;bottom:21%;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
+.hf-tag{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-family:var(--f-ui);text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .hf-tag b{font-weight:700;font-size:20px;line-height:1;letter-spacing:.2px;color:#fff}
-.hf-tag-l{left:max(24px,calc(50% - 760px));text-align:left}
-.hf-tag-r{right:max(24px,calc(50% - 760px));text-align:right;align-items:flex-end}
+.hf-tag .evp{align-self:center}
+.hf-tag-c{translate:0}
 /* event pill (fighter tags + prize cards) */
 .evp{font-family:var(--f-ui);font-weight:700;font-size:11px;line-height:1;letter-spacing:.8px;text-transform:uppercase;color:#ffb3a3;text-shadow:none;padding:6px 12px;border-radius:999px;background:linear-gradient(rgba(255,74,38,.14),rgba(255,74,38,.14)),rgba(14,6,4,.78);box-shadow:inset 0 0 0 1px rgba(255,74,38,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;display:inline-flex;align-items:center;gap:7px;align-self:flex-start}
 .evp::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px rgba(255,74,38,.8)}
-.hf-tag-r .evp{align-self:flex-end}
 
 /* countdown */
 .cd{display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -181,10 +192,11 @@ footer .brand{color:#fff}
 .cd-row small{font-family:var(--f-ui);font-weight:600;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
 
 /* entry form, inside the hero */
-.gw-form{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:560px}
+.gw-form{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;max-width:560px}
 .gw-form .waitlist{width:100%;max-width:none}
 .gw-form .wl-msg{min-height:0}
-.agree{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--fg-2);cursor:pointer}
+.agree{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:var(--fg-2);cursor:pointer;text-align:left}
+.agree>span{padding-top:1px}
 .agree input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border-radius:5px;background:rgba(14,10,9,.78);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);cursor:pointer;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
 .agree input:checked{background:var(--orange);box-shadow:none}
 .agree input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;margin-top:-2px}
@@ -193,7 +205,7 @@ footer .brand{color:#fff}
 .fine button:hover,.agree button:hover{color:#ffb3a3}
 
 /* official rules pop-up */
-.rules-dlg{width:min(620px,calc(100vw - 32px));max-height:min(80vh,720px);padding:0;border:0;border-radius:20px;background:linear-gradient(180deg,#171717,#0e0e0e);color:var(--fg);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px rgba(0,0,0,.7)}
+.rules-dlg{width:min(620px,calc(100vw - 32px));max-height:min(80vh / var(--z,1),720px);padding:0;border:0;border-radius:20px;background:linear-gradient(180deg,#171717,#0e0e0e);color:var(--fg);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px rgba(0,0,0,.7)}
 .rules-dlg::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .rules-dlg[open]{animation:pop .3s cubic-bezier(.22,1,.36,1)}
 .rules-in{padding:32px;display:flex;flex-direction:column;gap:12px;color:var(--fg-2);font-size:14px;line-height:1.6}
@@ -209,12 +221,16 @@ footer .brand{color:#fff}
 .pending{color:#ffb3a3}
 
 @media (max-width:1060px){
-  .hf{width:52vw}
+  .hf-tag b{font-size:17px}.hf-tag .evp{font-size:10px;padding:5px 10px}
 }
 @media (max-width:640px){
-  .hf{top:56px;bottom:auto;width:66vw;height:min(470px,62vh)}.hf-l{left:-12vw}.hf-r{right:-12vw}
-  .hf-tag{bottom:auto;top:calc(min(360px,46vh) - 64px)}.hf-tag b{font-size:16px}.hf-tag .evp{font-size:9px;padding:5px 8px}.hf-tag-l{left:16px}.hf-tag-r{right:16px}
-  .gw-hero .wrap{min-height:0;padding-top:min(360px,46vh);align-content:start}
+  .nav{position:absolute;left:0;right:0;background:none;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}.nav .wrap{height:58px}.brand{font-size:16px;gap:8px}.brand img{height:22px;width:20px}
+  .gw-hero{display:flex;flex-direction:column;min-height:0;padding:76px max(20px,env(safe-area-inset-left,0px)) 44px}
+  .gw-hero .wrap,.gw-hero .g-copy{display:contents}
+  .gw-hero .chip-or{order:1}.gw-hero h1{order:2;margin-top:14px;position:relative;z-index:1;font-size:clamp(42px,12vw,68px)}.hf-grp{order:3;z-index:2}.gw-hero .lede{order:4;margin-top:4px;font-size:16.5px;line-height:1.55}.gw-hero .cd{order:5;margin-top:54px;align-self:stretch}.gw-hero .cd-row{width:100%}.gw-hero .cd-row div{flex:1;width:auto}.gw-hero .gw-form{order:6;margin-top:22px}
+  .hf-grp{position:relative;top:auto;bottom:auto;right:auto;left:auto;align-self:center;height:auto;width:min(122vw,560px);margin:2px 0 -14px}
+  .hf-tags{display:block;height:0;bottom:8%;left:12.5%;right:12.5%}.hf-tags>.hf-tag{position:absolute;bottom:0;white-space:nowrap}.hf-tags>.hf-tag:first-child{left:0}.hf-tags>.hf-tag:last-child{right:0}.hf-tags>.hf-tag-c{left:50%;translate:-50% -46px}.hf-tag{gap:6px}.hf-tag b{font-size:15px}.hf-tag .evp{font-size:10.5px;padding:5px 9px;letter-spacing:.2px;gap:0}
+  .hf-tag:first-child{align-items:flex-start;text-align:left}.hf-tag:first-child .evp{align-self:flex-start}.hf-tag:last-child{align-items:flex-end;text-align:right}.hf-tag:last-child .evp{align-self:flex-end}.hf-tag .evp::before{display:none}
   .cd-row div{width:54px}
   .gw-form .waitlist{flex-direction:column}.gw-form .waitlist input,.gw-form .waitlist .btn{width:100%;flex:none}
   .rules-in{padding:24px}
@@ -268,25 +284,33 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
 </nav>
 
 <header class="gw-hero">
-  <img class="hf hf-l" src="img/perry.webp" alt="" width="1024" height="1536" fetchpriority="high">
-  <img class="hf hf-r" src="img/nickal.webp" alt="" width="1024" height="1536" fetchpriority="high">
-  <div class="hf-tag hf-tag-l"><b>Mike Perry</b><span class="evp">UFC 337 Orlando · Feb 20</span></div>
-  <div class="hf-tag hf-tag-r"><b>Bo Nickal</b><span class="evp">UFC Fight Night · Feb 13</span></div>
+  <div class="hf-grp">
+    <div class="hf-imgs">
+    <img class="hf hf-l" src="img/fighter-perry.webp" alt="" width="1024" height="1560" fetchpriority="high">
+    <img class="hf hf-r" src="img/fighter-pettis.webp" alt="" width="1024" height="1560">
+    <img class="hf hf-c" src="img/fighter-nickal.webp" alt="" width="1024" height="1560" fetchpriority="high">
+    </div>
+    <div class="hf-tags">
+      <div class="hf-tag"><b>Mike Perry</b><span class="evp">UFC 337 Orlando · Feb 20</span></div>
+      <div class="hf-tag hf-tag-c"><b>Bo Nickal</b><span class="evp">UFC Fight Night · Feb 13</span></div>
+      <div class="hf-tag"><b>Anthony Pettis</b><span class="evp">IPBL · Jan 23</span></div>
+    </div>
+  </div>
   <div class="sparks" id="gwSparks" aria-hidden="true"></div>
   <div class="wrap">
     <div class="g-copy">
       <span class="chip-live chip-or"><span class="dot"></span>Fight App giveaway · Free to enter</span>
       <h1 class="disp it">Win $2,000 +<br><span class="o">Fight Night<br>Tickets</span></h1>
-      <p class="lede">$2,000 and two tickets to <b>Mike Perry's return</b> or<br><b>Bo Nickal's UFC Fight Night</b>. Free to enter.</p>
+      <p class="lede">$2,000 and two tickets to <b>Mike Perry's return</b>, <b>Bo Nickal's UFC Fight Night</b> or <b>Anthony Pettis</b> at the IPBL. Free to enter.</p>
       <div class="cd" aria-live="off">
         <span class="cd-label">Entries close in</span>
         <div class="cd-row" id="cd"><div><b>--</b><small>Days</small></div><div><b>--</b><small>Hrs</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>
       </div>
       <div class="gw-form" id="enter">
         <form class="waitlist" data-wl novalidate><label for="gwEmail" style="position:absolute;left:-9999px">Email address</label><input id="gwEmail" type="email" placeholder="you@email.com" autocomplete="email"><button class="btn btn-primary" type="submit">Enter free</button></form>
-        <label class="agree"><input type="checkbox" id="gwAgree">I agree to the <button type="button" data-rules>Official Rules</button> and to get emails from Fight App.</label>
+        <label class="agree"><input type="checkbox" id="gwAgree"><span>I agree to the <button type="button" data-rules>Official Rules</button> and to get emails from Fight App.</span></label>
         <p class="wl-msg" aria-live="polite"></p>
-        <p class="fine">NO PURCHASE NECESSARY. A purchase, deposit, or trade will not improve your chances. Open to legal residents of the 50 U.S. states and D.C., 21+. Void where prohibited. Ends Jan 15, 2027 at 11:59 PM ET. Odds depend on entries received. Not sponsored by the UFC, Instagram, X, or any promoter. Mike Perry and Bo Nickal are paid Fight App partners. <button type="button" data-rules>Official Rules</button>. Sponsor: Fight App, Inc.</p>
+        <p class="fine">NO PURCHASE NECESSARY. A purchase, deposit, or trade will not improve your chances. Open to legal residents of the 50 U.S. states and D.C., 21+. Void where prohibited. Ends Jan 15, 2027 at 11:59 PM ET. Odds depend on entries received. Not sponsored by the UFC, the IPBL, Instagram, X, or any promoter. Mike Perry, Bo Nickal and Anthony Pettis are paid Fight App partners. <button type="button" data-rules>Official Rules</button>. Sponsor: Fight App, Inc.</p>
       </div>
     </div>
   </div>
@@ -301,7 +325,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
     <h3>When</h3>
     <p>The giveaway ends Jan 15, 2027 at 11:59 PM ET. Winners are drawn on Jan 15, 2027.</p>
     <h3>Prize</h3>
-    <p>$2,000 and two tickets to Mike Perry's return or Bo Nickal's UFC Fight Night on Feb 13th.</p>
+    <p>$2,000 and two tickets to Mike Perry's return, Bo Nickal's UFC Fight Night on Feb 13th, or Anthony Pettis at the IPBL on January 23rd, 2027.</p>
     <h3>How to enter</h3>
     <p>Enter your email on the giveaway page: 40 entries. One sign-up per person.</p>
     <ul class="rules-list">
@@ -320,7 +344,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
     <h3>Emails</h3>
     <p>By entering you agree to receive emails from Fight App about the giveaway, the app and offers. You can unsubscribe at any time from any email.</p>
     <h3>Sponsor</h3>
-    <p>Fight App, Inc. Not sponsored by the UFC, Instagram, X, or any promoter. Mike Perry and Bo Nickal are paid Fight App partners.</p>
+    <p>Fight App, Inc. Not sponsored by the UFC, the IPBL, Instagram, X, or any promoter. Mike Perry, Bo Nickal and Anthony Pettis are paid Fight App partners.</p>
   </div>
   <form method="dialog"><button class="rules-x" aria-label="Close">×</button></form>
 </dialog>
@@ -363,5 +387,23 @@ $$('[data-wl]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();co
   addEventListener('pageshow',e=>{if(e.persisted)h.classList.remove('pt-out','pt-in','pt-ready')});
 })();
 </script>
+<script>/* perf: spark/ember keyframes use var()/cqh, which keeps ~140 loops on the main thread (style recalc every frame).
+   Re-create each one as a Web Animation with the values resolved to plain px/numbers, so the compositor runs it. Same look. */
+(()=>{if(!Element.prototype.animate)return;const kfs={};
+for(const ss of document.styleSheets){let rs;try{rs=ss.cssRules}catch(e){continue}for(const r of rs)if(r.type===7&&/^(spark|emberup|hswander)$/.test(r.name))kfs[r.name]=r}
+const calc=s=>{let p;do{p=s;s=s.replace(/calc\(([^()]*)\)/g,(m,e)=>{const px=/px/.test(e),v=Function('return ('+e.replace(/px/g,'')+')')();return px?(+v.toFixed(2))+'px':String(+v.toFixed(3))})}while(s!==p);return s};
+const bake=el=>{if(el.dataset.b)return;const cs=getComputedStyle(el),R=kfs[cs.animationName];if(!R||cs.display==='none')return;
+ const H=el.parentElement.clientHeight,vars={},def=cs.animationTimingFunction,fr=[];
+ const sub=v=>calc(v.replace(/var\(--([\w-]+)\)/g,(m,k)=>vars[k]??(vars[k]=el.style.getPropertyValue('--'+k).trim()||cs.getPropertyValue('--'+k).trim()||'0')).replace(/(-?[\d.]+)cqh/g,(m,x)=>(x*H/100).toFixed(1)+'px'));
+ for(const k of R.cssRules){const st=k.style,o={};for(let i=0;i<st.length;i++){const p=st[i];if(p!=='animation-timing-function')o[p]=sub(st.getPropertyValue(p))}
+  o.easing=st.getPropertyValue('animation-timing-function')||def;
+  k.keyText.split(',').forEach(t=>{t=t.trim();fr.push({...o,offset:t==='from'?0:t==='to'?1:parseFloat(t)/100})})}
+ fr.sort((a,b)=>a.offset-b.offset);
+ const dur=parseFloat(cs.animationDuration)*1000,del=parseFloat(cs.animationDelay)*1000;
+ try{const a=el.animate(fr,{duration:dur,delay:del,iterations:Infinity});el.style.animation='none';el.dataset.b=1;if(el.closest('.zz'))a.pause()}catch(e){}};
+const run=()=>document.querySelectorAll('.sparks>i').forEach(bake);run();addEventListener('load',run);
+window.__sparkPause=(root,on)=>root.querySelectorAll('i[data-b]').forEach(i=>i.getAnimations().forEach(a=>on?a.play():a.pause()));})();
+</script>
+<script>/* pause the hero embers once it scrolls away */(()=>{const h=document.querySelector('.gw-hero');if(!h||!window.IntersectionObserver)return;new IntersectionObserver(es=>es.forEach(e=>{h.classList.toggle('zz',!e.isIntersecting);window.__sparkPause&&__sparkPause(h,e.isIntersecting)}),{rootMargin:'100px 0px'}).observe(h)})();</script>
 </body>
 </html>
