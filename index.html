@@ -451,6 +451,46 @@ footer .brand{color:#fff}
 .us-hero h1 .stk{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px #fff;text-shadow:none;padding-inline:.04em}
 .us-hero .lede b{color:var(--fg);font-weight:700}
 .us-hero h1 .o{white-space:nowrap}
+/* hero title entrance, once the fist loader punches out: PREDICT. pum, COMPETE. pum, WIN. PUM (bigger, with a flash).
+   Each word drops from big and blurred, the title jolts on each hit, then the rest of the copy fades in. */
+.us-hero h1 .w{display:inline-block;transform-origin:50% 60%}
+@media (prefers-reduced-motion:no-preference){
+html.pt-in:not(.pt-ready) .us-hero h1 .w,html.pt-in:not(.pt-ready) .us-hero :is(.lede,.cta-row,.badges){opacity:0}
+html.pt-ready .us-hero h1{animation:hwShake 1.5s .35s linear}
+html.pt-ready .us-hero h1 .w{animation:hwPum .5s .35s cubic-bezier(.2,.9,.3,1.15) backwards}
+html.pt-ready .us-hero h1 .w:nth-of-type(2){animation-delay:.72s}
+html.pt-ready .us-hero h1 .w:nth-of-type(3){animation:hwWin .65s 1.1s cubic-bezier(.2,.9,.3,1.15) backwards}
+html.pt-ready .us-hero .lede{animation:hwUp .8s 1.45s ease-out backwards}
+html.pt-ready .us-hero .cta-row{animation:hwUp .8s 1.55s ease-out backwards}
+html.pt-ready .us-hero .badges{animation:hwUp .8s 1.65s ease-out backwards}
+}
+@keyframes hwPum{0%{opacity:0;scale:2.4;filter:blur(10px)}40%{opacity:1;scale:.94;filter:blur(0)}65%{scale:1.03}}
+@keyframes hwWin{0%{opacity:0;scale:3;filter:blur(12px) brightness(2)}38%{opacity:1;scale:.92;filter:blur(0) brightness(2.2)}60%{scale:1.05}}
+@keyframes hwShake{0%,13%{translate:0 0}14.5%{translate:0 4px}18%{translate:0 -1px}21%,37%{translate:0 0}38.5%{translate:0 4px}42%{translate:0 -1px}45%,66%{translate:0 0}67.5%{translate:-3px 7px}70%{translate:3px -2px}73%{translate:-1px 1px}77%,100%{translate:0 0}}
+@keyframes hwUp{from{opacity:0;filter:blur(6px)}}
+/* dust on each hit: a soft puff rolls out along the baseline (::after) and a few specks kick up and out (::before, one dot + box-shadows, scaled outward) */
+.us-hero h1 .w{position:relative}
+.us-hero h1 .w::before,.us-hero h1 .w::after{content:"";position:absolute;left:50%;pointer-events:none;opacity:0}
+.us-hero h1 .w::after{bottom:.02em;width:120%;height:.34em;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(225,200,185,.4),rgba(255,120,70,.14) 55%,transparent);filter:blur(7px)}
+.us-hero h1 .w::before{bottom:.12em;width:3px;height:3px;border-radius:50%;background:rgba(240,220,205,.75);
+  box-shadow:-1.6em -.08em 0 rgba(240,220,205,.6),-1.15em -.22em 0 -1px rgba(255,150,100,.7),-.7em -.12em 0 rgba(240,220,205,.5),-.3em -.28em 0 -1px rgba(240,220,205,.55),.25em -.18em 0 rgba(255,150,100,.6),.65em -.06em 0 -1px rgba(240,220,205,.6),1.05em -.24em 0 rgba(240,220,205,.5),1.5em -.1em 0 -1px rgba(255,150,100,.65),1.9em -.2em 0 rgba(240,220,205,.45),-2em -.16em 0 -1px rgba(240,220,205,.45)}
+@media (prefers-reduced-motion:no-preference){
+html.pt-ready .us-hero h1 .w::after{animation:hwPuff .9s .55s ease-out}
+html.pt-ready .us-hero h1 .w::before{animation:hwSpeck .8s .55s cubic-bezier(.2,.7,.3,1)}
+html.pt-ready .us-hero h1 .w:nth-of-type(2)::after,html.pt-ready .us-hero h1 .w:nth-of-type(2)::before{animation-delay:.92s}
+html.pt-ready .us-hero h1 .w:nth-of-type(3)::after{animation:hwPuff 1.1s 1.35s ease-out}
+html.pt-ready .us-hero h1 .w:nth-of-type(3)::before{animation:hwSpeck 1s 1.35s cubic-bezier(.2,.7,.3,1)}
+}
+@keyframes hwPuff{0%{opacity:0;scale:.35 .6}20%{opacity:1}100%{opacity:0;scale:1.35 1.5;translate:-50% -.12em}}
+@keyframes hwSpeck{0%{opacity:0;scale:.3;translate:-50% 0}15%{opacity:1}100%{opacity:0;scale:1.25;translate:-50% -.35em}}
+/* desktop: right after WIN. lands, the phone rises into the hero out of the dark and its orange halo blooms behind it.
+   Animates the inner .hs-ph (scale/translate/opacity), so the scroll travel on .hs-tilt is untouched; the screen stays still. */
+@media (min-width:1061px) and (prefers-reduced-motion:no-preference){
+html.pt-in:not(.pt-ready) .hs-stick .hs-ph,html.pt-in:not(.pt-ready) .hero-slot::before,html.pt-in:not(.pt-ready) .hero-slot::after{opacity:0}
+html.pt-ready .hero-slot::before{animation:hwHalo 1.8s 1.45s ease-out backwards}
+html.pt-ready .hero-slot::after{animation:hwUp 1s 1.6s ease-out backwards}
+}
+@keyframes hwHalo{0%{opacity:0;scale:.4}35%{opacity:1;scale:1.18}100%{opacity:1;scale:1}}
 /* sparks: same recipe as fightapp.com/giveaway, 3x the count */
 .sparks{pointer-events:none;position:absolute;inset:0;overflow:clip;container-type:size;z-index:0}
 .us-hero .wrap{position:relative;z-index:1}
@@ -2124,7 +2164,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
   <div class="wrap">
     <div class="g-copy">
       <a class="gw-pill" href="giveaway.html" data-pt><span class="dot"></span>Win $2,000 + UFC tickets<span class="go">Enter free <span class="arr">→</span></span></a>
-      <h1 class="disp it">Predict.<br>Compete.<br><span class="o">Win.</span></h1>
+      <h1 class="disp it"><span class="w">Predict.</span><br><span class="w">Compete.</span><br><span class="w o">Win.</span></h1>
       <p class="lede">Predict every UFC card, stack parlays<br class="m-br"> and climb the leaderboard.<br>Coming to iPhone in January 2027.</p>
       <div class="cta-row">
         <a class="store" href="#u-get"><svg class="apple" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></a>
@@ -2524,6 +2564,15 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
   build();if(mm.addEventListener)mm.addEventListener('change',build);
 })();
 
+/* desktop: right after WIN. lands, the phone rises into the hero out of the dark. A one-shot Web Animation (not a CSS rule),
+   so it can't restart when the step classes swap .hs-ph's own animations later. Runs only if the page loads at the top. */
+(function(){const h=document.documentElement,ph=document.querySelector('.hs-stick .hs-ph');
+  if(!ph||!ph.animate||!h.classList.contains('pt-in')||!matchMedia('(min-width:1061px)').matches)return;
+  const run=()=>{if(scrollY>40)return;ph.animate([{opacity:0,translate:'0 140px',scale:'.86',filter:'brightness(.2)'},{opacity:1,offset:.45},{opacity:1,translate:'0 0',scale:'1',filter:'brightness(1)'}],{duration:1300,delay:1350,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})};
+  if(h.classList.contains('pt-ready'))return;
+  const mo=new MutationObserver(()=>{if(h.classList.contains('pt-ready')){mo.disconnect();run()}});mo.observe(h,{attributes:true,attributeFilter:['class']});
+})();
+
 /* ---------- Profile: count up the P&L, wipe the chart, then hop to Trophies ---------- */
 /* ---------- Profile flow: P&L, tickets, record (same frame + tabs as Parlays) ---------- */
 (function(){const root=$('#prflow');if(!root)return;const F='img/parlay/',T='img/trophy/';
@@ -2737,7 +2786,7 @@ if(!reduce){setInterval(mTick,1000);setInterval(()=>chat(Math.random()<.3),1700)
 .gwb:hover .gwb-go{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 3px rgba(255,74,38,.22),0 8px 26px -2px rgba(255,74,38,.85);transform:translateX(2px)}}
 /* stroke lit from the phone side (top-left), fading round to a faint hairline */
 .gwb::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(125deg,rgba(255,200,170,.75) 0%,rgba(255,122,60,.6) 14%,rgba(255,74,38,.3) 34%,rgba(255,74,38,.12) 58%,rgba(255,255,255,.05) 80%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.gwb-f{position:absolute;z-index:-1;bottom:0;height:86%;width:auto;aspect-ratio:1024/1560;object-fit:cover;object-position:50% 0;filter:brightness(.88);-webkit-mask:linear-gradient(#000 50%,transparent 84%);mask:linear-gradient(#000 50%,transparent 84%);pointer-events:none}
+.gwb-f{position:absolute;z-index:-1;bottom:-12%;height:86%;width:auto;aspect-ratio:1024/1560;object-fit:cover;object-position:50% 0;filter:brightness(.88);-webkit-mask:linear-gradient(#000 50%,transparent 84%);mask:linear-gradient(#000 50%,transparent 84%);pointer-events:none}
 .gwb-fl{right:92px}.gwb-fr{right:-18px}.gwb-fc{right:24px;height:96%;z-index:-1;filter:none;-webkit-mask:linear-gradient(#000 64%,transparent 80%);mask:linear-gradient(#000 64%,transparent 80%)}.gwb-fl,.gwb-fr{z-index:-2}
 .gwb-ch{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 9px;border-radius:99px;background:rgba(255,74,38,.14);box-shadow:inset 0 0 0 1px rgba(255,74,38,.4);font-family:var(--f-ui);font-weight:700;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffb3a3;white-space:nowrap}
 .gwb-ch i{width:5px;height:5px;border-radius:50%;background:var(--orange)}

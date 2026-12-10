@@ -303,6 +303,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
 
 <header class="gw-hero">
   <div class="hf-grp">
+    <div class="hf-smoke" aria-hidden="true"><i></i><i></i></div>
     <div class="hf-imgs">
     <img class="hf hf-l" src="img/fighter-perry.webp" alt="" width="1024" height="1560" fetchpriority="high">
     <img class="hf hf-r" src="img/fighter-pettis.webp" alt="" width="1024" height="1560">
@@ -427,6 +428,44 @@ window.__sparkPause=(root,on)=>root.querySelectorAll('i[data-b]').forEach(i=>i.g
 <style>/* desktop hover: the fighter under the pointer (and his name + pill) leans gently toward it */
 @media (hover:hover) and (min-width:641px){.hf-imgs>.hf,.hf-tags>.hf-tag{transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s ease}.hf-imgs>.hf.mg{filter:brightness(1.05)}.hf-imgs>.hf.hf-fr{z-index:3;--fb:100%;opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease,filter .5s ease}.hf-imgs>.hf.hf-fr.on{opacity:1;filter:brightness(1.05)}}
 @media (prefers-reduced-motion:reduce){.hf-imgs>.hf,.hf-tags>.hf-tag{transform:none!important}}</style>
+<style>/* hero entrance, once the fist loader punches out: Bo slams down in the middle with a flash, a shockwave rolls out,
+   Perry and Pettis step in from the sides behind him, then the name tags fade up. Only scale/translate/opacity/filter,
+   so it doesn't fight the parallax/hover transforms. From-only keyframes end on each image's own values. */
+@media (prefers-reduced-motion:no-preference){
+html.pt-in:not(.pt-ready) .hf-imgs>.hf,html.pt-in:not(.pt-ready) .hf-tag{opacity:0}
+.hf-grp::before{content:"";position:absolute;z-index:-1;left:50%;bottom:16%;width:78%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,70,.6),rgba(255,74,38,.22) 45%,transparent);opacity:0;pointer-events:none}
+.hf-grp::after{content:"";position:absolute;z-index:-1;left:50%;bottom:24%;width:60%;aspect-ratio:4/1;translate:-50% 50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,110,60,.08) 20%,rgba(255,110,60,.22) 65%,transparent);filter:blur(18px);opacity:0;pointer-events:none}
+html.pt-ready .hf-imgs>.hf-c:not(.hf-fr){transform-origin:50% 100%;animation:hfSlam .8s .3s cubic-bezier(.2,.9,.25,1) backwards}
+html.pt-ready .hf-grp::before{animation:hfBoom 1.6s .66s ease-out}
+html.pt-ready .hf-grp::after{animation:hfRing 1s .66s cubic-bezier(.15,.7,.3,1)}
+html.pt-ready .hf-imgs>.hf-l:not(.hf-fr){animation:hfInL 1s .62s cubic-bezier(.22,1,.36,1) backwards}
+html.pt-ready .hf-imgs>.hf-r:not(.hf-fr){animation:hfInR 1s .7s cubic-bezier(.22,1,.36,1) backwards}
+html.pt-ready .hf-tag{animation:hfTag .7s 1.15s ease-out backwards}html.pt-ready .hf-tag-c{animation-delay:1.05s}html.pt-ready .hf-tag:last-child{animation-delay:1.25s}
+}
+@keyframes hfSlam{0%{opacity:0;scale:1.3;filter:brightness(2.6) blur(8px)}45%{opacity:1;scale:.97;filter:brightness(1.6) blur(0)}70%{scale:1.01}}
+@keyframes hfBoom{0%{opacity:0;scale:.35}18%{opacity:1}100%{opacity:0;scale:1.45}}
+@keyframes hfRing{0%{opacity:.7;scale:.4}100%{opacity:0;scale:2}}
+@keyframes hfInL{from{opacity:0;translate:-24% 4%;filter:brightness(.25) blur(4px)}}
+@keyframes hfInR{from{opacity:0;translate:24% 4%;filter:brightness(.25) blur(4px)}}
+@keyframes hfTag{from{opacity:0;filter:blur(8px)}}
+/* desktop: faint smoke drifting behind the fighters. Two layers of soft gradients, moved only with transform (GPU, no blur/filter),
+   slow loops, paused while the hero is off screen (.zz). Hidden on mobile. */
+.hf-smoke{display:none}
+@media (min-width:641px){
+.hf-smoke{display:block;position:absolute;z-index:-1;left:-22%;right:-22%;top:-6%;bottom:12%;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 22%,#000 70%,transparent);mask:linear-gradient(transparent,#000 22%,#000 70%,transparent)}
+.hf-smoke i{position:absolute;inset:0;will-change:transform;
+  background:radial-gradient(38% 26% at 30% 58%,rgba(210,190,180,.10),transparent 70%),radial-gradient(30% 22% at 62% 40%,rgba(255,140,100,.07),transparent 70%),radial-gradient(34% 24% at 78% 66%,rgba(200,185,175,.08),transparent 70%),radial-gradient(26% 18% at 46% 30%,rgba(220,200,190,.06),transparent 70%)}
+.hf-smoke i+i{background:radial-gradient(36% 22% at 68% 52%,rgba(210,190,180,.09),transparent 70%),radial-gradient(30% 24% at 24% 38%,rgba(255,130,90,.06),transparent 70%),radial-gradient(40% 20% at 52% 72%,rgba(200,185,175,.07),transparent 70%)}
+}
+@media (min-width:641px) and (prefers-reduced-motion:no-preference){
+.hf-smoke i{animation:hfSmokeA 26s ease-in-out infinite alternate}
+.hf-smoke i+i{animation:hfSmokeB 34s ease-in-out -9s infinite alternate}
+.gw-hero.zz .hf-smoke i{animation-play-state:paused}
+html.pt-ready .hf-smoke{animation:hfSmokeIn 2.4s .8s ease-out backwards}
+}
+@keyframes hfSmokeA{0%{transform:translate3d(-4%,2%,0) scale(1)}50%{transform:translate3d(3%,-3%,0) scale(1.08)}100%{transform:translate3d(6%,1%,0) scale(1.03)}}
+@keyframes hfSmokeB{0%{transform:translate3d(5%,-1%,0) scale(1.06)}50%{transform:translate3d(-3%,2%,0) scale(1)}100%{transform:translate3d(-6%,-3%,0) scale(1.1)}}
+@keyframes hfSmokeIn{from{opacity:0}}</style>
 <script>(()=>{if(!matchMedia("(hover:hover) and (min-width:641px)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const hero=document.querySelector(".gw-hero"),g=document.querySelector(".hf-grp");if(!hero||!g)return;
 const im=[g.querySelector(".hf-l"),g.querySelector(".hf-c"),g.querySelector(".hf-r")],tg=g.querySelectorAll(".hf-tags>.hf-tag");let cur=-1,q=0,ev;
