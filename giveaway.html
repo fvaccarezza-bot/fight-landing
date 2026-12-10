@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="img/og-giveaway.jpg?v=4">
-<script>/* page transition: arriving from the other landing starts covered; the fist acts as a loader until the page has loaded */try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.documentElement,t0=Date.now();h.classList.add('pt-in');let done=0;const ready=()=>{if(done)return;done=1;setTimeout(()=>h.classList.add('pt-ready'),Math.max(0,350-(Date.now()-t0)))};addEventListener('load',ready);setTimeout(ready,4000)}}}catch(e){}</script>
+<script>/* loader: every load starts covered by the glitching fist (at least a beat), then it punches out once the page has loaded */try{let via=0;try{via=sessionStorage.getItem('pt');sessionStorage.removeItem('pt')}catch(_){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.documentElement,t0=Date.now(),MIN=via?350:750;h.classList.add('pt-in');let done=0;const ready=()=>{if(done)return;done=1;setTimeout(()=>h.classList.add('pt-ready'),Math.max(0,MIN-(Date.now()-t0)))};addEventListener('load',ready);setTimeout(ready,4000)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600;700&display=swap">
 <style>
@@ -269,9 +269,15 @@ html.pt-in .ptx i,html.pt-in .ptx b{opacity:1}
 html.pt-in .ptx b img{animation:ptLoad 1.1s steps(1) infinite}
 html.pt-in .ptx b::before{animation:ptLa 1.1s steps(1) infinite}
 html.pt-in .ptx b::after{animation:ptLb 1.1s steps(1) infinite}
-html.pt-in.pt-ready .ptx b{animation:ptHide .2s ease-in forwards}
-html.pt-in.pt-ready .ptx i{animation:ptHide .34s .08s ease-out forwards}
-html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
+/* page ready: the fist winds back a touch, then punches out at the viewer (scales past the screen, blurs, fades) */
+html.pt-in.pt-ready .ptx b{animation:ptPunch .26s cubic-bezier(.7,0,.95,.25) forwards}
+html.pt-in.pt-ready .ptx b img{animation:none}html.pt-in.pt-ready .ptx b::before{animation:ptPa .26s steps(1) forwards}html.pt-in.pt-ready .ptx b::after{animation:ptPb .26s steps(1) forwards}
+@keyframes ptPg{0%{clip-path:inset(0)}30%{clip-path:inset(0 0 38% 0)}45%{clip-path:inset(22% 0 0 0)}60%{clip-path:inset(0 0 18% 0)}75%,100%{clip-path:inset(0)}}
+@keyframes ptPa{0%,25%{opacity:0}30%{opacity:1;clip-path:inset(14% 0 66% 0);translate:9px 0}45%{opacity:1;clip-path:inset(52% 0 30% 0);translate:-11px 0}60%{opacity:1;clip-path:inset(6% 0 82% 0);translate:7px 0}75%,100%{opacity:0}}
+@keyframes ptPb{0%,25%{opacity:0}30%{opacity:1;clip-path:inset(62% 0 20% 0);translate:-10px 0}45%{opacity:1;clip-path:inset(10% 0 74% 0);translate:8px 0}60%{opacity:1;clip-path:inset(74% 0 8% 0);translate:-6px 0}75%,100%{opacity:0}}
+@keyframes ptPunch{0%{width:76px;opacity:1}25%{width:62px;opacity:1}85%{opacity:1}100%{width:2600px;opacity:0}}
+html.pt-in.pt-ready .ptx i{animation:ptHide .16s .24s ease-out forwards}
+html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
 @keyframes ptFade{to{opacity:1}}
 @keyframes ptShow{to{opacity:1}}
 @keyframes ptHide{from{opacity:1}to{opacity:0}}
@@ -419,19 +425,22 @@ window.__sparkPause=(root,on)=>root.querySelectorAll('i[data-b]').forEach(i=>i.g
 <script>/* pause the hero embers once it scrolls away */(()=>{const h=document.querySelector('.gw-hero');if(!h||!window.IntersectionObserver)return;new IntersectionObserver(es=>es.forEach(e=>{h.classList.toggle('zz',!e.isIntersecting);window.__sparkPause&&__sparkPause(h,e.isIntersecting)}),{rootMargin:'100px 0px'}).observe(h)})();</script>
 <script>/* mobile: light parallax on the fighters while the hero is on screen; eased toward the scroll so it glides instead of stepping. Perry, Pettis and Bo each drift at their own speed */(()=>{const g=document.querySelector(".hf-grp");if(!g||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const mq=matchMedia("(max-width:640px)");let t=0,c=0,raf=0;const f=()=>{if(!mq.matches){raf=0;g.style.removeProperty("--sy");return}c+=(t-c)*.14;if(Math.abs(t-c)<.05)c=t;g.style.setProperty("--sy",c.toFixed(2));raf=c!==t?requestAnimationFrame(f):0};const on=()=>{t=Math.min(scrollY,900);if(!raf)raf=requestAnimationFrame(f)};addEventListener("scroll",on,{passive:true});t=c=Math.min(scrollY,900);g.style.setProperty("--sy",c)})();</script>
 <style>/* desktop hover: the fighter under the pointer (and his name + pill) leans gently toward it */
-@media (hover:hover) and (min-width:641px){.hf-imgs>.hf,.hf-tags>.hf-tag{transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s ease}.hf-imgs>.hf.mg{filter:brightness(1.05)}}
+@media (hover:hover) and (min-width:641px){.hf-imgs>.hf,.hf-tags>.hf-tag{transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s ease}.hf-imgs>.hf.mg{filter:brightness(1.05)}.hf-imgs>.hf.hf-fr{z-index:3;--fb:100%;opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease,filter .5s ease}.hf-imgs>.hf.hf-fr.on{opacity:1;filter:brightness(1.05)}}
 @media (prefers-reduced-motion:reduce){.hf-imgs>.hf,.hf-tags>.hf-tag{transform:none!important}}</style>
 <script>(()=>{if(!matchMedia("(hover:hover) and (min-width:641px)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const hero=document.querySelector(".gw-hero"),g=document.querySelector(".hf-grp");if(!hero||!g)return;
 const im=[g.querySelector(".hf-l"),g.querySelector(".hf-c"),g.querySelector(".hf-r")],tg=g.querySelectorAll(".hf-tags>.hf-tag");let cur=-1,q=0,ev;
-const clr=i=>{if(i<0)return;im[i].style.transform="";im[i].classList.remove("mg");if(tg[i])tg[i].style.transform=""};
+const fr=[0,2].map(k=>{const c=im[k].cloneNode();c.removeAttribute("fetchpriority");c.classList.add("hf-fr");c.alt="";im[1].after(c);return c});const FR={0:fr[0],2:fr[1]};
+const clr=i=>{if(i<0)return;im[i].style.transform="";im[i].classList.remove("mg");if(FR[i]){FR[i].style.transform="";FR[i].classList.remove("on")}if(tg[i])tg[i].style.transform=""};
 const run=()=>{q=0;const r=g.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let i=-1;if(x>=0&&x<=r.width&&y>=0&&y<=r.height)i=Math.min(2,Math.floor(x/r.width*3));
 if(i!==cur){clr(cur);cur=i}if(i<0)return;const cx=r.width*(i+.5)/3,cy=r.height*.5,dx=Math.max(-1,Math.min(1,(x-cx)/(r.width/6))),dy=Math.max(-1,Math.min(1,(y-cy)/(r.height/2)));
-im[i].style.transform="translate("+(dx*9).toFixed(1)+"px,"+(dy*6-4).toFixed(1)+"px)";im[i].classList.add("mg");if(tg[i])tg[i].style.transform="translate("+(dx*12).toFixed(1)+"px,"+(dy*7-3).toFixed(1)+"px)"};
+const T="translate("+(dx*9).toFixed(1)+"px,"+(dy*6-4).toFixed(1)+"px)"+(i!==1?" scale(1.03)":"");im[i].style.transform=T;im[i].classList.add("mg");if(FR[i]){FR[i].style.transform=T;FR[i].classList.add("on")}if(tg[i])tg[i].style.transform="translate("+(dx*12).toFixed(1)+"px,"+(dy*7-3).toFixed(1)+"px)"};
 hero.addEventListener("pointermove",e=>{ev=e;if(!q)q=requestAnimationFrame(run)},{passive:true});hero.addEventListener("pointerleave",()=>{clr(cur);cur=-1})})();</script>
 <style>/* page scrollbar: thin and dark; the thumb shows only while scrolling or when the pointer is near the right edge */
 body{cursor:default}input,textarea{cursor:text}
+/* desktop: hero background runs up behind the navbar; the bar only darkens once you scroll */
+@media (min-width:641px){.gw-hero{margin-top:-69px;padding-top:69px}.nav{transition:background-color .35s,border-color .35s,backdrop-filter .35s}html:not(.nsc) .nav{background-color:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
 html{scrollbar-width:thin;scrollbar-color:transparent transparent}html.sc{scrollbar-color:rgba(255,255,255,.22) transparent}</style>
-<script>(()=>{const h=document.documentElement;let t;const on=()=>{h.classList.add("sc");clearTimeout(t);t=setTimeout(()=>h.classList.remove("sc"),900)};addEventListener("scroll",on,{passive:true});addEventListener("pointermove",e=>{if(innerWidth-e.clientX<24)on()},{passive:true})})();</script>
+<script>(()=>{const h=document.documentElement;let t;const on=()=>{h.classList.add("sc");clearTimeout(t);t=setTimeout(()=>h.classList.remove("sc"),900)};addEventListener("scroll",()=>{on();h.classList.toggle("nsc",scrollY>8)},{passive:true});h.classList.toggle("nsc",scrollY>8);addEventListener("pointermove",e=>{if(innerWidth-e.clientX<24)on()},{passive:true})})();</script>
 </body>
 </html>

@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="img/og-home.jpg?v=4">
-<script>/* page transition: arriving from the other landing starts covered; the fist acts as a loader until the page has loaded */try{if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.documentElement,t0=Date.now();h.classList.add('pt-in');let done=0;const ready=()=>{if(done)return;done=1;setTimeout(()=>h.classList.add('pt-ready'),Math.max(0,350-(Date.now()-t0)))};addEventListener('load',ready);setTimeout(ready,4000)}}}catch(e){}</script>
+<script>/* loader: every load starts covered by the glitching fist (at least a beat), then it punches out once the page has loaded */try{let via=0;try{via=sessionStorage.getItem('pt');sessionStorage.removeItem('pt')}catch(_){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.documentElement,t0=Date.now(),MIN=via?350:750;h.classList.add('pt-in');let done=0;const ready=()=>{if(done)return;done=1;setTimeout(()=>h.classList.add('pt-ready'),Math.max(0,MIN-(Date.now()-t0)))};addEventListener('load',ready);setTimeout(ready,4000)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600;700&display=swap">
@@ -1923,9 +1923,15 @@ html.pt-in .ptx i,html.pt-in .ptx b{opacity:1}
 html.pt-in .ptx b img{animation:ptLoad 1.1s steps(1) infinite}
 html.pt-in .ptx b::before{animation:ptLa 1.1s steps(1) infinite}
 html.pt-in .ptx b::after{animation:ptLb 1.1s steps(1) infinite}
-html.pt-in.pt-ready .ptx b{animation:ptHide .2s ease-in forwards}
-html.pt-in.pt-ready .ptx i{animation:ptHide .34s .08s ease-out forwards}
-html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
+/* page ready: the fist winds back a touch, then punches out at the viewer (scales past the screen, blurs, fades) */
+html.pt-in.pt-ready .ptx b{animation:ptPunch .26s cubic-bezier(.7,0,.95,.25) forwards}
+html.pt-in.pt-ready .ptx b img{animation:none}html.pt-in.pt-ready .ptx b::before{animation:ptPa .26s steps(1) forwards}html.pt-in.pt-ready .ptx b::after{animation:ptPb .26s steps(1) forwards}
+@keyframes ptPg{0%{clip-path:inset(0)}30%{clip-path:inset(0 0 38% 0)}45%{clip-path:inset(22% 0 0 0)}60%{clip-path:inset(0 0 18% 0)}75%,100%{clip-path:inset(0)}}
+@keyframes ptPa{0%,25%{opacity:0}30%{opacity:1;clip-path:inset(14% 0 66% 0);translate:9px 0}45%{opacity:1;clip-path:inset(52% 0 30% 0);translate:-11px 0}60%{opacity:1;clip-path:inset(6% 0 82% 0);translate:7px 0}75%,100%{opacity:0}}
+@keyframes ptPb{0%,25%{opacity:0}30%{opacity:1;clip-path:inset(62% 0 20% 0);translate:-10px 0}45%{opacity:1;clip-path:inset(10% 0 74% 0);translate:8px 0}60%{opacity:1;clip-path:inset(74% 0 8% 0);translate:-6px 0}75%,100%{opacity:0}}
+@keyframes ptPunch{0%{width:76px;opacity:1}25%{width:62px;opacity:1}85%{opacity:1}100%{width:2600px;opacity:0}}
+html.pt-in.pt-ready .ptx i{animation:ptHide .16s .24s ease-out forwards}
+html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
 @keyframes ptFade{to{opacity:1}}
 @keyframes ptShow{to{opacity:1}}
 @keyframes ptHide{from{opacity:1}to{opacity:0}}
@@ -1949,7 +1955,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
 </nav>
 
 <!-- =========================================================== GLOBAL =========================================================== -->
-<div id="page-global">
+<div id="page-global" hidden>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#global"><img src="img/fist.svg" alt="">FIGHT</a>
@@ -2102,7 +2108,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
 </div>
 
 <!-- =========================================================== US =========================================================== -->
-<div id="page-us" hidden>
+<div id="page-us">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#us"><img src="img/fist.svg" alt="">FIGHT APP</a>
@@ -2784,9 +2790,9 @@ window.__sparkPause=(root,on)=>root.querySelectorAll('i[data-b]').forEach(i=>i.g
 </script>
 <style>/* page scrollbar: thin and dark; the thumb shows only while scrolling or when the pointer is near the right edge */
 body{cursor:default}input,textarea{cursor:text}
-/* mobile: hero background runs up behind the navbar; the bar only darkens once you scroll */
+/* hero background runs up behind the navbar; the bar only darkens once you scroll */
 @media (max-width:640px){.us-hero::before{background:url(img/bg-mob.png) 0 0/100% auto no-repeat;opacity:1}}
-@media (max-width:1060px){.us-hero{margin-top:-69px;padding-top:69px}.nav{transition:background-color .35s,border-color .35s,backdrop-filter .35s}html:not(.nsc) .nav{background-color:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.us-hero{margin-top:-69px;padding-top:69px}.nav{transition:background-color .35s,border-color .35s,backdrop-filter .35s}html:not(.nsc) .nav{background-color:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 html{scrollbar-width:thin;scrollbar-color:transparent transparent}html.sc{scrollbar-color:rgba(255,255,255,.22) transparent}</style>
 <script>(()=>{const h=document.documentElement;let t;const on=()=>{h.classList.add("sc");clearTimeout(t);t=setTimeout(()=>h.classList.remove("sc"),900)};addEventListener("scroll",()=>{on();h.classList.toggle("nsc",scrollY>8)},{passive:true});h.classList.toggle("nsc",scrollY>8);addEventListener("pointermove",e=>{if(innerWidth-e.clientX<24)on()},{passive:true})})();</script>
 </body>
