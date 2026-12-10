@@ -364,6 +364,13 @@ footer:has(.foot-mega){padding-bottom:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.fin-fist{animation:none}}
 .finale .final h2{font-style:italic;font-size:clamp(50px,9vw,128px);text-shadow:0 2px 30px rgba(0,0,0,.7)}
 .finale .waitlist{justify-content:flex-start;width:100%;margin-inline:0}
+.wl-agree{display:flex;align-items:flex-start;gap:10px;max-width:560px;margin-top:-10px;font-family:var(--f-body);font-size:13px;line-height:1.45;color:var(--fg-2,rgba(255,255,255,.7));text-align:left;cursor:pointer}
+.wl-agree>span{padding-top:1px}
+.wl-agree input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border-radius:5px;background:rgba(14,10,9,.78);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);cursor:pointer;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+.wl-agree input:checked{background:var(--orange);box-shadow:none}
+.wl-agree input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;margin-top:-2px}
+.wl-agree input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.wl-agree a{color:var(--fg);text-decoration:underline;text-underline-offset:2px}.wl-agree a:hover{color:#ffb3a3}
 .finale footer{padding-top:0}
 .finale footer .wrap{padding-top:28px;border-top:1px solid rgba(255,255,255,.08)}
 .finale .legal{max-width:760px;margin:0}
@@ -400,7 +407,7 @@ footer .brand{color:#fff}
 .us-hero .wrap{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;min-height:min(860px,calc(100vh / var(--z,1) - 68px));align-content:center;padding-block:60px 50px}
 .us-hero .g-copy{align-items:center;max-width:900px}
 .us-hero .cta-row,.us-hero .badges{justify-content:center}
-.us-hero .lede{margin-inline:auto;max-width:54ch;font-size:16px}
+.us-hero .lede{margin-inline:auto;max-width:54ch;font-size:16px;text-wrap:pretty}
 .m-br{display:none}
 .hero-pair{--ph:min(640px,calc(100vh / var(--z,1) - 240px));--fw:min(1560px,124vw);position:absolute;inset:0;pointer-events:none;z-index:0}
 .hph{position:absolute;top:50%;margin:0;height:var(--ph);translate:0 -50%}
@@ -430,9 +437,9 @@ footer .brand{color:#fff}
 .hs-fx .sparks{inset:auto 0 0;height:180%}
 @media (prefers-reduced-motion:reduce){.hs-smoke i{animation:none;opacity:.8}}
 /* giveaway pill above the title: links to giveaway.html */
-.gw-pill{display:inline-flex;align-items:center;gap:10px;align-self:center;height:34px;padding:0 8px 0 14px;border-radius:99px;background:rgba(255,74,38,.12);box-shadow:inset 0 0 0 1px rgba(255,74,38,.38);font-family:var(--f-ui);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffb3a3;transition:background .2s,box-shadow .2s}
+.gw-pill{display:inline-flex;align-items:center;gap:10px;align-self:center;height:34px;padding:0 6px 0 14px;border-radius:99px;background:rgba(255,74,38,.12);box-shadow:inset 0 0 0 1px rgba(255,74,38,.38);font-family:var(--f-ui);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffb3a3;transition:background .2s,box-shadow .2s}
 .gw-pill .dot{background:var(--orange)}
-.gw-pill .go{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:99px;background:var(--orange);color:#fff;font-weight:700;letter-spacing:.1em}
+.gw-pill .go{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px 0 10px;border-radius:99px;background:var(--orange);color:#fff;font-weight:700;letter-spacing:.1em}
 .gw-pill:hover{background:rgba(255,74,38,.2);box-shadow:inset 0 0 0 1px rgba(255,74,38,.6)}
 /* attention: a spark of light runs around the border, a shine sweeps across, the glow breathes and the arrow nudges */
 @property --gwa{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -2163,9 +2170,9 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
   <div class="sparks" id="usSparks" aria-hidden="true"></div>
   <div class="wrap">
     <div class="g-copy">
-      <a class="gw-pill" href="giveaway.html" data-pt><span class="dot"></span>Win $2,000 + UFC tickets<span class="go">Enter free <span class="arr">→</span></span></a>
+      <a class="gw-pill" href="giveaway.html" data-pt><span class="dot"></span>Win $2,000 + UFC or IPBL tickets<span class="go">Enter free <span class="arr">→</span></span></a>
       <h1 class="disp it"><span class="w">Predict.</span><br><span class="w">Compete.</span><br><span class="w o">Win.</span></h1>
-      <p class="lede">Predict every UFC card, stack parlays<br class="m-br"> and climb the leaderboard.<br>Coming to iPhone in January 2027.</p>
+      <p class="lede">Predict UFC, PFL and MVP cards, stack parlays<br class="m-br"> and climb the leaderboard. Early release, coming to iPhone in January and climb the leaderboard.<br>Early release, coming to iPhone in January 2027.</p>nbsp;2027.</p>
       <div class="cta-row">
         <a class="store" href="#u-get"><svg class="apple" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></a>
         <a class="store ghost" href="#u-get"><span><small>Get notified</small><b>Join the list</b></span></a>
@@ -2190,7 +2197,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
       <div class="hs-steps">
       <div class="hs-step"><span class="step-n">01</span><h3>Pick a fight</h3><p>Every UFC card on one screen, from Fight Nights to numbered events. Live fights jump to the top so you never miss the walkout.</p></div>
       <div class="hs-step"><span class="step-n">02</span><h3>Choose your fighter</h3><p>See each side's win probability, the record and the tale of the tape. Prefer American odds? Switch once in settings.</p></div>
-      <div class="hs-step"><span class="step-n">03</span><h3>Slide to confirm</h3><p>Set your amount and see exactly what it pays before you commit. One slide locks it in and your ticket is confirmed before the walkout.</p></div>
+      <div class="hs-step"><span class="step-n">03</span><h3>Slide to confirm</h3><p>Set your amount and see what it pays. Slide to submit, and you'll see a confirmation once your prediction is matched.</p></div>
       </div>
       <div class="hs-stick"><div class="sparks soft hs-sp" aria-hidden="true"></div><div class="hs-tilt"><div class="hs-ph"><span class="hs-num" aria-hidden="true"><span class="z">0</span><span class="d">1</span></span><span class="hs-side" aria-hidden="true"></span><div class="hs-scr" aria-hidden="true">
         <div class="hs-sc hs-s1"><div class="hs-l s1-list"><span class="s1-glow"></span><span class="s1-hole"></span></div><span class="s1-scrim"></span><img class="s1-tb" src="img/screens/s1-tabbar.png" width="1488" height="260" alt=""><span class="swipefx"></span></div>
@@ -2220,13 +2227,11 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
       </div>
     </div></div></div>
     <div>
-      <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Tipping</p><h2 class="disp">Back your fighter.<br><span class="o">Tip them direct.</span></h2><p class="lede">Back the fighters you believe in. Tap Tip on any fighter's profile. You can tip any time, whether or not you made a prediction.</p></div>
+      <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Tipping</p><h2 class="disp">Back your fighter.<br><span class="o">Tip them direct.</span></h2><p class="lede">Back the fighters you believe in. Tap Tip Fighter on a participating fighter's profile, pick $5, $10 or $25 and slide.</p></div>
       <ul class="bullets">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Voluntary gift</b>A tip is a voluntary gift to a fighter. It is optional and owed to no one.</div></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Nothing in return</b>Tips don't buy content, perks, services, information or influence.</div></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Payment details</b>Tips are held on-chain until the fighter collects them. Uncollected tips are returned to you after 75 days. Solana network fees apply.</div></li>
-      </ul>
-      <p class="tp-legal">Every tip needs a fresh acknowledgement: "I'm sending a voluntary gift, with no agreement to receive information, services or influence in return."</p>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Voluntary gift</b>A tip is a voluntary, unconditional gift. It is optional and owed to no one.</div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Nothing in return</b>Tips don't buy content, perks, services, predictions, information or influence, and can't be tied to any fight or market outcome.</div></li>      </ul>
+      <p class="tp-legal">Tipping requires a one-time acknowledgement that you're sending a voluntary gift.</p>
     </div>
   </div>
 </section>
@@ -2239,7 +2244,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
       <ul class="bullets">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>All-time leaders</b>Most wins, longest unbeaten streaks and knockout leaders.</div></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Certified records</b>Every bout corroborated by two independent sources.</div></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Tip from any profile</b>Open a fighter and back them with a tip.</div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Tip from a fighter's profile</b>Open a fighter and back them with a tip.</div></li>
       </ul>
     </div>
     <div class="lx-wrap"><div class="rx" aria-hidden="true"><div class="lx-st rx-st">
@@ -2257,12 +2262,13 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
     <p class="eyebrow">Launching January 2027</p>
     <h2 class="disp">Fight App<br><span class="o">is coming.</span></h2>
     <form class="waitlist" data-wl novalidate><label for="uEmail" style="position:absolute;left:-9999px">Email</label><input id="uEmail" type="email" placeholder="you@email.com" autocomplete="email"><button class="btn btn-primary" type="submit">Notify me at launch</button></form>
+    <label class="wl-agree"><input type="checkbox"><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>, and to get emails from Fight App.</span></label>
     <p class="wl-msg" aria-live="polite"></p>
   </div>
 </section>
 <footer><div class="wrap">
-  <div class="foot-top"><a class="brand" href="#us"><img src="img/fist.svg" alt="">FIGHT APP</a><div class="foot-links"><a href="#u-get">Terms</a><a href="#u-get">Privacy</a><a href="#u-get">Responsible play</a></div></div>
-  <div class="foot-bot"><span class="age18" aria-label="18 plus only">18+</span><p class="legal">Available in most US states; not available in Nevada. Event contracts are offered through a regulated exchange partner. Age and location requirements apply. Screens and prices shown are examples. [Partner disclosure, state list and age copy pending legal review.]</p><span class="copy">© 2026 Fight App</span></div>
+  <div class="foot-top"><a class="brand" href="#us"><img src="img/fist.svg" alt="">FIGHT APP</a><div class="foot-links"><a href="terms.html" data-pt>Terms</a><a href="privacy.html" data-pt>Privacy</a><a href="responsible-trading.html" data-pt>Responsible trading</a><a href="official-rules.html" data-pt>Giveaway rules</a></div></div>
+  <div class="foot-bot"><span class="age18" aria-label="18 plus only">18+</span><p class="legal">Event contracts are offered through a regulated exchange partner. Not available in all states. 18+. Screens and prices shown are examples.</p><span class="copy">© 2026 Fight App</span></div>
 </div>
 </footer>
 </div>
@@ -2330,7 +2336,9 @@ el.innerHTML=h;el.classList.add("embers")})();
 (function(){const r=(a,b)=>a+Math.random()*(b-a);let h='';for(let i=0;i<40;i++){const d=r(9,16),s=r(1,2).toFixed(1);h+='<i style="left:'+r(0,100).toFixed(1)+'%;bottom:'+r(-5,50).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+d.toFixed(1)+'s;animation-delay:-'+r(0,d).toFixed(1)+'s;--dx:'+Math.round(r(-20,20))+'px;--rise:'+Math.round(r(40,80))+'cqh;--o:'+r(.15,.35).toFixed(2)+'"></i>'}const ps=$('#parlaySparks');if(ps)ps.innerHTML=h})();
 
 /* ---------- US ticker ---------- */
-const UTK=[['UFC FN','Perry vs Nickal','Live now',1],['UFC 327','Topuria vs Tsarukyan','Sat · 10PM ET'],['UFC FN','Sandhagen vs Nurmagomedov','Fri · 9PM ET'],['UFC FN','Whittaker vs Wallace','Sat · 7PM ET'],['UFC 328','Pereira vs Ankalaev','Sat · 10PM ET']];
+/* real upcoming cards only (no fake or "live" matchups). Researched Dec 10, 2026: re-check on ufc.com / mostvaluablepromotions.com before launch.
+   Left out while sources disagree: UFC 336 Jan 30 (Van vs Kape or Saint Denis) and MVP Feb 20 (Dubois vs Han or Turhan vs Baumgardner). No PFL 2027 dates announced yet. */
+const UTK=[['UFC 335','Oliveira vs Lopes','Sat, Dec 12'],['MVP','Paul vs Doumbé','Thu, Dec 24'],['MVP','Serrano vs Falzon','Sat, Jan 9'],['UFC FN','Rodriguez vs Garcia','Sat, Jan 16'],['UFC FN','Brady vs Bonfim','Sat, Jan 23']];
 const uRow=UTK.map(t=>'<span class="ut'+(t[3]?' live':'')+'"><span class="lg">'+t[0]+'</span>'+t[1]+'<span class="d">'+t[2]+'</span></span><i class="us-sep" aria-hidden="true"></i>').join('');
 $('#usTicker').innerHTML=uRow.repeat(4);
 
@@ -2372,9 +2380,9 @@ $$('.fmt button').forEach(b=>b.onclick=()=>{pf=b.dataset.f;$$('.fmt button').for
 drawPhones();
 
 /* ---------- record book + sport tiles (Figma: Record Book v2) ---------- */
-const RB=[['Most wins','All-time leaders','Wins','50','All-time<br>record','Wins',[['mayweather','Floyd','Mayweather','50','50-0-4'],['khabib','Khabib','Nurmagomedov','29','29-0-0'],['silva','Anderson','Silva','28','28-11-0']]],
-  ['Unbeaten','Longest undefeated streaks','Streak','29','Fights<br>unbeaten','Streak',[['khabib-2','Khabib','Nurmagomedov','29','29-0-0'],['mayweather-2','Floyd','Mayweather','27','50-0-4'],['gsp','Georges','St-Pierre','26','26-0-0']]],
-  ['Knockout leaders','Most knockout wins','<span class="lc">KOs</span>','44','Knockout<br>wins','<span class="lc">KOs</span>',[['tyson','Mike','Tyson','44','44-6-0'],['wilder','Deontay','Wilder','42','42-2-1'],['foreman','George','Foreman','37','37-10-0']]]];
+const RB=[['Most wins','All-time leaders','Wins','50','All-time<br>record','Wins',[['mayweather','Floyd','Mayweather','50','50-0-0'],['silva','Anderson','Silva','34','34-11-0'],['khabib','Khabib','Nurmagomedov','29','29-0-0']]],
+  ['Unbeaten','Longest undefeated streaks','Streak','50','Fights<br>unbeaten','Streak',[['mayweather-2','Floyd','Mayweather','50','50-0-0'],['khabib-2','Khabib','Nurmagomedov','29','29-0-0'],['gsp','Georges','St-Pierre','13','26-2-0']]],
+  ['Knockout leaders','Most knockout wins','<span class="lc">KOs</span>','68','Knockout<br>wins','<span class="lc">KOs</span>',[['foreman','George','Foreman','68','76-5-0'],['tyson','Mike','Tyson','44','50-7-0'],['wilder','Deontay','Wilder','43','45-4-1']]]];
 if($('#rb'))$('#rb').innerHTML=RB.map(s=>'<div class="rb-sec"><div class="rb-h"><b>'+s[0]+'</b><small>'+s[1]+'</small></div><div class="rb-row"><div class="rb-hero"><em>'+s[2]+'</em><strong>'+s[3]+'</strong><small>'+s[4]+'</small></div>'+
   s[6].map((l,i)=>'<div class="leader fc"><img class="pt" src="img/figma/p-'+l[0]+'.jpg" alt="" loading="lazy"><span class="fade"></span><span class="m-c"></span><span class="m-r"></span><div class="in"><div class="top"><span class="rk">'+(i+1)+'</span><span class="st"><b>'+l[3]+'</b><i>'+s[5]+'</i></span></div><div><div class="nm">'+l[1]+'<br>'+l[2]+'</div><div class="rec">'+l[4]+'</div></div></div></div>').join('')+'</div></div>').join('');
 const SP=[['all','All sports'],['mma','MMA'],['boxing','Boxing'],['muaythai','Muay Thai'],['kickboxing','Kickboxing'],['bareknuckle','Bare knuckle'],['grappling','Grappling'],['wrestling','Wrestling'],['slap','Slap']];
@@ -2646,9 +2654,9 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
   const parallax=(el,st)=>{if(1||RD||!matchMedia('(hover:hover)').matches)return;let q=0;el.addEventListener('pointermove',e=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const r=el.getBoundingClientRect();st.style.setProperty('--px',((e.clientX-r.left)/r.width*2-1).toFixed(3));st.style.setProperty('--py',((e.clientY-r.top)/r.height*2-1).toFixed(3))})});el.addEventListener('pointerleave',()=>{st.style.setProperty('--px',0);st.style.setProperty('--py',0)})};
   /* Record Book: segmented categories, fanned leader cards, outlined numeral */
   const rx=document.querySelector('.rx');if(rx){
-    const D=[['Most wins','Wins','50','All-time record',[['mayweather','Floyd','Mayweather','50','50-0-4'],['khabib','Khabib','Nurmagomedov','29','29-0-0'],['silva','Anderson','Silva','28','28-11-0']]],
-      ['Unbeaten','Streak','29','Fights unbeaten',[['khabib-2','Khabib','Nurmagomedov','29','29-0-0'],['mayweather-2','Floyd','Mayweather','27','50-0-4'],['gsp','Georges','St-Pierre','26','26-0-0']]],
-      ['Knockouts','KOs','44','Knockout wins',[['tyson','Mike','Tyson','44','44-6-0'],['wilder','Deontay','Wilder','42','42-2-1'],['foreman','George','Foreman','37','37-10-0']]]];
+    const D=[['Most wins','Wins','50','All-time record',[['mayweather','Floyd','Mayweather','50','50-0-0'],['silva','Anderson','Silva','34','34-11-0'],['khabib','Khabib','Nurmagomedov','29','29-0-0']]],
+      ['Unbeaten','Streak','50','Fights unbeaten',[['mayweather-2','Floyd','Mayweather','50','50-0-0'],['khabib-2','Khabib','Nurmagomedov','29','29-0-0'],['gsp','Georges','St-Pierre','13','26-2-0']]],
+      ['Knockouts','KOs','68','Knockout wins',[['foreman','George','Foreman','68','76-5-0'],['tyson','Mike','Tyson','44','50-7-0'],['wilder','Deontay','Wilder','43','45-4-1']]]];
     const st=rx.querySelector('.rx-st'),seg=[...rx.querySelectorAll('.rx-seg span')],ind=rx.querySelector('.rx-ind'),wm=rx.querySelector('.rx-wm b'),strip=rx.querySelector('.rx-strip'),slots=[rx.querySelector('.c1'),rx.querySelector('.c2'),rx.querySelector('.c3')];
     const card=(d,l,i,cls)=>'<div class="leader fc'+(cls||'')+'"><img class="pt" src="img/figma/p-'+l[0]+'.jpg" alt=""><span class="fade"></span><span class="m-c"></span><span class="m-r"></span><div class="in"><div class="top"><span class="rk">'+(i+1)+'</span><span class="st"><b>'+l[3]+'</b><i>'+d[1]+'</i></span></div><div><div class="nm">'+l[1]+'<br>'+l[2]+'</div><div class="rec">'+l[4]+'</div></div></div><span class="shn"></span></div>';
     let k=0,t=null,vis=false,first=true;
@@ -2748,9 +2756,10 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 })();
 
 /* ---------- waitlists (demo only, nothing is sent) ---------- */
-$$('[data-wl]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input'),m=f.nextElementSibling,v=i.value.trim();
+$$('[data-wl]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input'),m=f.parentNode.querySelector('.wl-msg'),ck=f.parentNode.querySelector('.wl-agree input'),v=i.value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.className='wl-msg err';m.textContent='Enter a valid email, like name@email.com.';return}
-  m.className='wl-msg';m.textContent='You’re on the list. We’ll email you before launch.';i.value=''}));
+  if(ck&&!ck.checked){m.className='wl-msg err';m.textContent='Tick the box to agree to the Terms of Use and Privacy Policy.';return}
+  m.className='wl-msg';m.textContent='You’re on the list. We’ll email you before launch.';i.value='';if(ck)ck.checked=false}));
 
 if(!reduce){setInterval(mTick,1000);setInterval(()=>chat(Math.random()<.3),1700)}
 })();
@@ -2774,7 +2783,7 @@ if(!reduce){setInterval(mTick,1000);setInterval(()=>chat(Math.random()<.3),1700)
 </script>
 <style>
 /* giveaway banner: mini version of giveaway.html (fighters on the edges, centered copy + countdown), slides in bottom-right on entry */
-.gwb{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:95;width:400px;height:236px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:16px 190px 16px 22px;border-radius:20px;background:radial-gradient(70% 60% at 50% 0%,rgba(255,74,38,.3),transparent 70%),radial-gradient(90% 70% at 50% 110%,rgba(255,74,38,.18),transparent 70%),#0b0807;box-shadow:0 22px 56px rgba(0,0,0,.65),-14px -8px 36px -14px rgba(255,110,50,.32),0 0 30px -12px rgba(255,74,38,.22);color:#fff;text-decoration:none;opacity:0;transform:translateY(28px) scale(.97);pointer-events:none;transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.gwb{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:95;width:400px;height:262px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:16px 190px 16px 22px;border-radius:20px;background:radial-gradient(70% 60% at 50% 0%,rgba(255,74,38,.3),transparent 70%),radial-gradient(90% 70% at 50% 110%,rgba(255,74,38,.18),transparent 70%),#0b0807;box-shadow:0 22px 56px rgba(0,0,0,.65),-14px -8px 36px -14px rgba(255,110,50,.32),0 0 30px -12px rgba(255,74,38,.22);color:#fff;text-decoration:none;opacity:0;transform:translateY(28px) scale(.97);pointer-events:none;transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
 .gwb.in{opacity:1;transform:none;pointer-events:auto}
 /* hover (desktop): a warm light sweeps left to right, glow and stroke lift */
 .gwb::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent 25%,rgba(255,150,90,.2) 45%,rgba(255,210,170,.28) 50%,rgba(255,150,90,.2) 55%,transparent 75%);translate:-110% 0;opacity:0}
@@ -2797,17 +2806,21 @@ if(!reduce){setInterval(mTick,1000);setInterval(()=>chat(Math.random()<.3),1700)
 .gwb-cd b{font-family:var(--f-disp);font-weight:900;font-size:14px;line-height:1}
 .gwb-cd small{font-family:var(--f-ui);font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3,#888);margin-top:2px}
 .gwb-go{margin-top:11px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 16px;border-radius:9px;background:linear-gradient(180deg,#ff5a36,#e3391a);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px -4px rgba(255,74,38,.6);font-family:var(--f-ui);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:filter .2s,box-shadow .3s,transform .3s}
+.gwb-lnk{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.gwb-fine{margin-top:10px;width:calc(100% + 150px);font-family:var(--f-body);font-size:9px;line-height:1.4;color:rgba(255,255,255,.55);text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gwb-fine a{position:relative;z-index:2;white-space:nowrap;color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:2px}.gwb-fine a:hover{color:#fff}
 .gwb:hover .gwb-go{filter:brightness(1.1)}
 .gwb-x{position:absolute;top:9px;right:9px;z-index:2;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#ccc;font-size:15px;line-height:1;cursor:pointer}
 .gwb-x:hover{background:rgba(255,255,255,.16);color:#fff}
 @media (max-width:640px){
-  .gwb{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;height:182px;padding:12px 44% 12px 16px;border-radius:16px}
+  .gwb{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;height:212px;padding:12px 44% 12px 16px;border-radius:16px}
   .gwb-ch{display:none}.gwb-t{margin-top:0!important}
   .gwb-f{height:100%;bottom:-14%}.gwb-fc{height:108%}
   .gwb-fl{right:100px}.gwb-fr{right:12px}.gwb-fc{right:48px}
   .gwb-ch{height:23px;padding:0 10px;font-size:9.5px;gap:7px}.gwb-ch i{width:6px;height:6px}
   .gwb-t{font-size:22px;margin-top:9px}.gwb-cd{margin-top:9px;gap:6px}.gwb-cd span{min-width:33px;padding:5px 0 4px}.gwb-cd b{font-size:14px}.gwb-cd small{font-size:7.5px}
   .gwb-go{height:28px;margin-top:10px;font-size:10.5px;padding:0 13px}
+  .gwb-fine{margin-top:8px;font-size:8.5px;width:calc(100% + 34px)}
 }
 @media (max-width:374px){
   .gwb-f{height:92%}.gwb-fc{height:100%}
@@ -2815,18 +2828,21 @@ if(!reduce){setInterval(mTick,1000);setInterval(()=>chat(Math.random()<.3),1700)
 }
 @media (prefers-reduced-motion:reduce){.gwb{transition:opacity .3s ease;transform:none}}
 </style>
-<a class="gwb" href="giveaway.html" data-pt aria-label="Giveaway: win $2,000 plus Fight Night tickets. Enter free.">
+<div class="gwb">
+  <a class="gwb-lnk" href="giveaway.html" data-pt aria-label="Giveaway: win $2,000 plus UFC or IPBL tickets. Enter free."></a>
   <img class="gwb-f gwb-fl" src="img/fighter-perry.webp" alt="" loading="lazy"><img class="gwb-f gwb-fr" src="img/fighter-pettis.webp" alt="" loading="lazy"><img class="gwb-f gwb-fc" src="img/fighter-nickal.webp" alt="" loading="lazy">
   <span class="gwb-ch"><i></i>Giveaway · Free to enter</span>
-  <span class="gwb-t">Win $2,000 +<br><span>Fight Night<br>Tickets</span></span>
+  <span class="gwb-t">Win $2,000 +<br><span>UFC or IPBL<br>Tickets</span></span>
   <span class="gwb-cd" aria-hidden="true"><span><b>--</b><small>Days</small></span><span><b>--</b><small>Hrs</small></span><span><b>--</b><small>Min</small></span></span>
   <span class="gwb-go">Enter free →</span>
+  <span class="gwb-fine">No purchase necessary. 21+. Three giveaways end Jan 6, 13 and 27, 2027 at 11:59 PM ET. <a href="official-rules.html" data-pt>Official Rules</a></span>
   <button class="gwb-x" type="button" aria-label="Close">×</button>
-</a>
+</div>
 <script>(()=>{const b=document.querySelector(".gwb");if(!b)return;
 try{if(sessionStorage.getItem("gwb-x"))return b.remove()}catch(e){}
-const END=new Date("2027-01-15T23:59:59-05:00").getTime(),c=b.querySelectorAll(".gwb-cd b"),p=n=>String(n).padStart(2,"0");
-const tick=()=>{let s=Math.max(0,Math.floor((END-Date.now())/1000));c[0].textContent=p(Math.floor(s/86400));c[1].textContent=p(Math.floor(s%86400/3600));c[2].textContent=p(Math.floor(s%3600/60))};
+/* three separate giveaways: count down to the next one to close (same dates as giveaway.html) */
+const ENDS=["2027-01-06T23:59:59-05:00","2027-01-13T23:59:59-05:00","2027-01-27T23:59:59-05:00"].map(d=>new Date(d).getTime()),c=b.querySelectorAll(".gwb-cd b"),p=n=>String(n).padStart(2,"0");
+const tick=()=>{const now=Date.now(),END=ENDS.find(t=>t>now)||now;let s=Math.max(0,Math.floor((END-now)/1000));c[0].textContent=p(Math.floor(s/86400));c[1].textContent=p(Math.floor(s%86400/3600));c[2].textContent=p(Math.floor(s%3600/60))};
 tick();const iv=setInterval(tick,30000);
 setTimeout(()=>b.classList.add("in"),1400);
 b.querySelector(".gwb-x").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();b.classList.remove("in");clearInterval(iv);try{sessionStorage.setItem("gwb-x","1")}catch(_){}setTimeout(()=>b.remove(),700)});})();</script>

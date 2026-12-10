@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Win $2,000 + UFC Fight Night Tickets · Fight App Giveaway</title>
+<title>Win $2,000 + UFC or IPBL Tickets · Fight App Giveaway</title>
 <meta name="description" content="Win $2,000 and two tickets to Mike Perry's return, Bo Nickal's UFC Fight Night or Anthony Pettis at the IPBL. Free to enter.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png?v=3">
 <link rel="apple-touch-icon" href="img/icon-512.png?v=3">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Win $2,000 + Fight Night Tickets · Fight App">
+<meta property="og:title" content="Win $2,000 + UFC or IPBL Tickets · Fight App">
 <meta property="og:description" content="Win $2,000 and two tickets to see Mike Perry, Bo Nickal or Anthony Pettis fight. Free to enter.">
 <meta property="og:image" content="img/og-giveaway.jpg?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -207,9 +207,9 @@ footer .brand{color:#fff}
 .agree input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border-radius:5px;background:rgba(14,10,9,.78);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);cursor:pointer;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
 .agree input:checked{background:var(--orange);box-shadow:none}
 .agree input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;margin-top:-2px}
-.agree button,.fine button{text-decoration:underline;color:var(--fg);font-size:inherit}
+.agree button,.fine button,.agree .lk{text-decoration:underline;color:var(--fg);font-size:inherit}
 .fine{margin:0;max-width:640px;font-size:11px;line-height:1.55;color:var(--fg-3)}
-.fine button:hover,.agree button:hover{color:#ffb3a3}
+.fine button:hover,.agree button:hover,.agree .lk:hover{color:#ffb3a3}
 
 /* official rules pop-up */
 .rules-dlg{width:min(620px,calc(100vw - 32px));max-height:min(80vh / var(--z,1),720px);padding:0;border:0;border-radius:20px;background:linear-gradient(180deg,#171717,#0e0e0e);color:var(--fg);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px rgba(0,0,0,.7)}
@@ -319,7 +319,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
   <div class="wrap">
     <div class="g-copy">
       <span class="chip-live chip-or"><span class="dot"></span>Fight App giveaway · Free to enter</span>
-      <h1 class="disp it">Win $2,000 +<br><span class="o">Fight Night<br>Tickets</span></h1>
+      <h1 class="disp it">Win $2,000 +<br><span class="o">UFC or IPBL<br>Tickets</span></h1>
       <p class="lede">$2,000 and two tickets to <b>Mike Perry's return</b>, <b><span class="nw">Bo Nickal's</span> UFC Fight Night</b> or <b>Anthony Pettis</b> at the IPBL. Free to enter.</p>
       <div class="cd" aria-live="off">
         <span class="cd-label">Entries close in</span>
@@ -327,46 +327,13 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
       </div>
       <div class="gw-form" id="enter">
         <form class="waitlist" data-wl novalidate><label for="gwEmail" style="position:absolute;left:-9999px">Email address</label><input id="gwEmail" type="email" placeholder="you@email.com" autocomplete="email"><button class="btn btn-primary" type="submit">Enter free</button></form>
-        <label class="agree"><input type="checkbox" id="gwAgree"><span>I agree to the <button type="button" data-rules>Official Rules</button> and to get emails from Fight App.</span></label>
+        <label class="agree"><input type="checkbox" id="gwAgree"><span>I agree to the <button type="button" data-rules>Official Rules</button>, <a class="lk" href="terms.html" target="_blank">Terms of Use</a> and <a class="lk" href="privacy.html" target="_blank">Privacy Policy</a>, and to get emails from Fight App.</span></label>
         <p class="wl-msg" aria-live="polite"></p>
-        <p class="fine">NO PURCHASE NECESSARY. A purchase, deposit, or trade will not improve your chances. Open to legal residents of the 50 U.S. states and D.C., 21+. Void where prohibited. Ends Jan 15, 2027 at 11:59 PM ET. Odds depend on entries received. Not sponsored by the UFC, the IPBL, Instagram, X, or any promoter. Mike Perry, Bo Nickal and Anthony Pettis are paid Fight App partners. <button type="button" data-rules>Official Rules</button>. Sponsor: Fight App, Inc.</p>
+        <p class="fine">NO PURCHASE NECESSARY. Purchases, deposits, and trades do not improve your chances of winning. Three separate giveaways, open to legal U.S. residents 21+ (the Anthony Pettis giveaway also requires a valid U.S. passport). Void where prohibited. Pettis ends Jan 6, 2027 (winner drawn Jan 8), Perry ends Jan 13, 2027 (winner drawn Jan 15) and Nickal ends Jan 27, 2027 (winner drawn Jan 29), each at 11:59 PM ET. Odds depend on the number of entries received. A free alternate method of entry is available. Bonus entry limits apply. Not sponsored, endorsed, or administered by, or affiliated with, the UFC, Most Valuable Promotions, IPBL, the Indian Boxing Council, Instagram, or Meta. Mike Perry, Bo Nickal and Anthony Pettis are paid Fight App brand ambassadors. <button type="button" data-rules>Official Rules</button>. Sponsor: Fight App, Inc.</p>
       </div>
     </div>
   </div>
 </header>
-
-<dialog class="rules-dlg" id="rules" aria-labelledby="rulesTitle">
-  <div class="rules-in">
-    <h2 id="rulesTitle">Official rules</h2>
-    <p><b>NO PURCHASE NECESSARY.</b> A purchase, deposit, or trade will not improve your chances. Void where prohibited.</p>
-    <h3>Who can win</h3>
-    <p>Legal residents of the 50 U.S. states and D.C. who are 21 or older. Anyone can join the Fight App waitlist; only people who meet these conditions can win a prize.</p>
-    <h3>When</h3>
-    <p>The giveaway ends Jan 15, 2027 at 11:59 PM ET. Winners are drawn on Jan 15, 2027.</p>
-    <h3>Prize</h3>
-    <p>$2,000 and two tickets to Mike Perry's return, Bo Nickal's UFC Fight Night on Feb 13th, or Anthony Pettis at the IPBL on January 23rd, 2027.</p>
-    <h3>How to enter</h3>
-    <p>Enter your email on the giveaway page: 40 entries. One sign-up per person.</p>
-    <ul class="rules-list">
-      <li><span>Follow us on Instagram</span><b>+10</b></li>
-      <li><span>Share Fight App to your Story</span><b>+15</b></li>
-      <li><span>Tag a friend in the comments</span><b>+10 each</b></li>
-      <li><span>Post with #FightAppGiveaway</span><b>+20 each</b></li>
-      <li><span>Follow us on X</span><b>+10</b></li>
-      <li><span>Share the giveaway on X</span><b>+15</b></li>
-      <li><span>Refer a friend who signs up</span><b>+30 each</b></li>
-      <li><span>Download the Fight App (opens Jan 1)</span><b>+100</b></li>
-    </ul>
-    <p>Up to 500 entries per person.</p>
-    <h3>Verification</h3>
-    <p>Entries are checked before the draw; an entry that cannot be confirmed does not count, and a claim that is not true voids every entry that person holds. Odds depend on entries received.</p>
-    <h3>Emails</h3>
-    <p>By entering you agree to receive emails from Fight App about the giveaway, the app and offers. You can unsubscribe at any time from any email.</p>
-    <h3>Sponsor</h3>
-    <p>Fight App, Inc. Not sponsored by the UFC, the IPBL, Instagram, X, or any promoter. Mike Perry, Bo Nickal and Anthony Pettis are paid Fight App partners.</p>
-  </div>
-  <form method="dialog"><button class="rules-x" aria-label="Close">×</button></form>
-</dialog>
 
 <script>
 (function(){
@@ -380,17 +347,19 @@ add("em-b",7,{d:[6,10],dx:[30,140],rise:[30,60],o:[.18,.38],sz:()=>{const z=r(8,
 add("em-d",11,{d:[7,12],dx:[20,90],rise:[25,55],o:[.3,.6],sz:()=>{const z=r(1,1.8).toFixed(1);return "width:"+z+"px;height:"+z+"px;"}});
 el.innerHTML=h;el.classList.add("embers")})();
 
-/* countdown: entries close (placeholder date, confirm with legal) */
-const END=new Date('2027-01-15T23:59:59-05:00').getTime(),cells=$$('#cd b'),p=n=>String(n).padStart(2,'0');
-function tick(){let t=Math.max(0,END-Date.now())/1000|0;const v=[t/86400|0,t%86400/3600|0,t%3600/60|0,t%60];cells.forEach((c,i)=>c.textContent=p(v[i]))}
+/* countdown: three separate giveaways; it counts down to the next one to close and switches on its own (keep in sync with the home banner) */
+const GW=[['Pettis','2027-01-06T23:59:59-05:00'],['Perry','2027-01-13T23:59:59-05:00'],['Nickal','2027-01-27T23:59:59-05:00']].map(g=>[g[0],new Date(g[1]).getTime()]),cells=$$('#cd b'),lab=$('.cd-label'),p=n=>String(n).padStart(2,'0');
+function tick(){const now=Date.now(),g=GW.find(x=>x[1]>now);if(!g){cells.forEach(c=>c.textContent='00');if(lab)lab.textContent='Entries closed';return}
+  if(lab)lab.textContent=g[0]+' giveaway closes in';let t=(g[1]-now)/1000|0;const v=[t/86400|0,t%86400/3600|0,t%3600/60|0,t%60];cells.forEach((c,i)=>c.textContent=p(v[i]))}
 tick();setInterval(tick,1000);
 
-/* official rules pop-up: opens from the fine print, closes on × or a click outside */const dlg=$('#rules');$$('[data-rules]').forEach(b=>b.addEventListener('click',()=>dlg.showModal()));dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* Official Rules: the full rules for all three giveaways live on their own page (opens in a new tab so the form isn't lost) */
+$$('[data-rules]').forEach(b=>b.addEventListener('click',()=>window.open('official-rules.html','_blank')));
 /* entry form (demo only, nothing is sent): valid email + rules box ticked */
 $$('[data-wl]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input'),m=f.parentElement.querySelector('.wl-msg'),a=$('#gwAgree'),v=i.value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.className='wl-msg err';m.textContent='Enter a valid email, like name@email.com.';return}
   if(a&&!a.checked){m.className='wl-msg err';m.textContent='Tick the box to agree to the Official Rules.';return}
-  m.className='wl-msg';m.textContent='You’re in: 40 entries. Good luck!';i.value='';if(a)a.checked=false}));
+  m.className='wl-msg';m.textContent='You’re in. Good luck!';i.value='';if(a)a.checked=false}));
 })();
 </script>
 <script>
