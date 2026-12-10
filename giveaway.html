@@ -151,6 +151,8 @@ footer .brand{color:#fff}
 .gw-hero{position:relative;overflow:hidden;isolation:isolate}
 .gw-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/hero-bg.png) center top/cover no-repeat;opacity:.95}
 .gw-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 45%,rgba(255,74,38,.10),transparent 70%),linear-gradient(0deg,var(--bg),transparent 30%)}
+/* desktop: soft dark fade behind the copy, left to right */
+@media (min-width:641px){.gw-hero::after{background:linear-gradient(90deg,rgba(8,8,8,.62) 0,rgba(8,8,8,.42) 28%,rgba(8,8,8,.14) 46%,transparent 62%),radial-gradient(60% 70% at 50% 45%,rgba(255,74,38,.10),transparent 70%),linear-gradient(0deg,var(--bg),transparent 30%)}}
 .gw-hero{min-height:calc(100vh / var(--z,1) - 68px)}
 .gw-hero .wrap{position:relative;z-index:1;display:grid;justify-items:start;text-align:left;min-height:calc(100vh / var(--z,1) - 68px);align-content:center;padding-block:40px}
 .gw-hero .g-copy{align-items:flex-start;max-width:600px;gap:20px}
@@ -158,6 +160,7 @@ footer .brand{color:#fff}
 .gw-hero h1{font-size:clamp(40px,7vw,84px);line-height:.9}
 .gw-hero h1 .o{white-space:nowrap}
 .gw-hero .lede{margin-inline:0;max-width:52ch}
+.nw{white-space:nowrap}
 .gw-hero .cd{align-items:flex-start}
 .gw-hero .chip-or{align-self:flex-start}
 .lede b{color:var(--fg);font-weight:700}
@@ -166,18 +169,22 @@ footer .brand{color:#fff}
 
 /* fighters: photos + edge mask copied from fightapp.com/giveaway (.fighter) */
 .hf-grp{position:absolute;z-index:0;bottom:0;right:max(-3vw,calc(50% - 960px));height:min(calc(100% - 40px),50vw,calc((50vw - max(-3vw,50vw - 960px) + 80px) * 6 / 7));aspect-ratio:7/6;pointer-events:none}
+/* wide screens: one symmetric frame. Logo + copy on its left edge, CTA + fighters on its right edge, same margin both sides */
+@media (min-width:1500px){:root{--hw:min(1720px,calc(92vw / var(--z,1)))}.nav .wrap,.gw-hero .wrap{max-width:none;width:var(--hw);padding-inline:0}.hf-grp{right:calc((100% - var(--hw)) / 2);height:min(calc(100% - 40px),calc((var(--hw) - 580px) * 6 / 7))}}
+/* ultrawide: a bit higher */
+@media (min-width:2400px){.gw-hero .wrap{padding-block:40px calc(40px + 8vh)}.hf-grp{bottom:calc(4% + 8vh);height:min(calc(96% - 40px - 8vh),calc((var(--hw) - 580px) * 6 / 7),1100px)}}
 .hf{position:absolute;bottom:0;height:90%;width:auto;aspect-ratio:1024/1536;object-fit:cover;object-position:top;--fm:linear-gradient(var(--fade-to,to right),transparent 0%,#000 var(--fa,4%),#000 var(--fb,74%),transparent 100%);-webkit-mask-image:var(--fm);mask-image:var(--fm)}
 .hf-c{-webkit-mask-image:none;mask-image:none}
 .hf-imgs{position:absolute;inset:0;--vm:linear-gradient(#000 60%,rgba(0,0,0,.55) 80%,transparent 94%);-webkit-mask-image:var(--vm);mask-image:var(--vm)}
 /* soft blur over the waist so the shorts logos are not legible, without a hard cut */
-.hf-imgs::after{content:"";position:absolute;z-index:5;left:0;right:0;top:66%;bottom:0;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);pointer-events:none}
+.hf-imgs::after{content:"";position:absolute;z-index:5;left:0;right:0;top:66%;bottom:0;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask:linear-gradient(transparent,#000 40%,#000 62%,transparent);mask:linear-gradient(transparent,#000 40%,#000 62%,transparent);pointer-events:none}
 .hf-l{left:0;z-index:1;filter:brightness(.9);--fb:70%}
 .hf-r{right:0;z-index:1;filter:brightness(.9);--fade-to:to left;--fb:70%}
 .hf-c{left:50%;translate:-50% 0;z-index:2;height:94%;--fa:0%;--fb:100%}
 .hf-tags{position:absolute;z-index:3;left:0;right:0;bottom:21%;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
 .hf-tag{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-family:var(--f-ui);text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .hf-tag b{font-weight:700;font-size:20px;line-height:1;letter-spacing:.2px;color:#fff}
-.hf-tag .evp{align-self:center}
+.hf-tag .evp{align-self:center;font-size:12px}
 .hf-tag-c{translate:0}
 /* event pill (fighter tags + prize cards) */
 .evp{font-family:var(--f-ui);font-weight:700;font-size:11px;line-height:1;letter-spacing:.8px;text-transform:uppercase;color:#ffb3a3;text-shadow:none;padding:6px 12px;border-radius:999px;background:linear-gradient(rgba(255,74,38,.14),rgba(255,74,38,.14)),rgba(14,6,4,.78);box-shadow:inset 0 0 0 1px rgba(255,74,38,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;display:inline-flex;align-items:center;gap:7px;align-self:flex-start}
@@ -225,10 +232,15 @@ footer .brand{color:#fff}
 }
 @media (max-width:640px){
   .nav{position:absolute;left:0;right:0;background:none;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}.nav .wrap{height:58px}.brand{font-size:16px;gap:8px}.brand img{height:22px;width:20px}
+  .gw-hero::before{background:url(img/bg-mob.png) 0 0/100% auto no-repeat;opacity:1}
+  .gw-hero::after{background:radial-gradient(70% 22% at 50% 38%,rgba(255,74,38,.16),transparent 70%),radial-gradient(90% 18% at 50% 62%,rgba(255,74,38,.08),transparent 70%),linear-gradient(0deg,var(--bg) 2%,transparent 24%)}
   .gw-hero{display:flex;flex-direction:column;min-height:0;padding:76px max(20px,env(safe-area-inset-left,0px)) 44px}
   .gw-hero .wrap,.gw-hero .g-copy{display:contents}
-  .gw-hero .chip-or{order:1}.gw-hero h1{order:2;margin-top:14px;position:relative;z-index:1;font-size:clamp(42px,12vw,68px)}.hf-grp{order:3;z-index:2}.gw-hero .lede{order:4;margin-top:4px;font-size:16.5px;line-height:1.55}.gw-hero .cd{order:5;margin-top:54px;align-self:stretch}.gw-hero .cd-row{width:100%}.gw-hero .cd-row div{flex:1;width:auto}.gw-hero .gw-form{order:6;margin-top:22px}
+  .gw-hero .chip-or{order:1}.gw-hero h1{order:2;margin-top:14px;position:relative;z-index:1;font-size:clamp(42px,12vw,68px)}.hf-grp{order:3;z-index:2}.gw-hero .lede{order:4;margin-top:4px;font-size:14px;max-width:36ch;align-self:center;margin-inline:auto}.gw-hero .cd{order:5;margin-top:54px;align-self:stretch}.gw-hero .cd-row{width:100%}.gw-hero .cd-row div{flex:1;width:auto}.gw-hero .gw-form{order:6;margin-top:22px}
   .hf-grp{position:relative;top:auto;bottom:auto;right:auto;left:auto;align-self:center;height:auto;width:min(122vw,560px);margin:2px 0 -14px}
+  /* centered like the home hero */
+  .gw-hero,.gw-hero .wrap{text-align:center}.gw-hero .chip-or{align-self:center}.gw-hero h1{align-self:center}.gw-hero .cd{align-items:center}.gw-hero .gw-form{align-items:center}.gw-hero .agree{text-align:left;max-width:34ch}.gw-hero .fine{text-align:left}
+  .hf-imgs{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}.hf-imgs>.hf{will-change:transform}.hf-imgs>.hf-l{transform:translate3d(0,calc(var(--sy,0) * .075px),0)}.hf-imgs>.hf-r{transform:translate3d(0,calc(var(--sy,0) * .06px),0)}.hf-imgs>.hf-c{transform:translate3d(0,calc(var(--sy,0) * .035px),0)}
   .hf-tags{display:block;height:0;bottom:8%;left:12.5%;right:12.5%}.hf-tags>.hf-tag{position:absolute;bottom:0;white-space:nowrap}.hf-tags>.hf-tag:first-child{left:0}.hf-tags>.hf-tag:last-child{right:0}.hf-tags>.hf-tag-c{left:50%;translate:-50% -46px}.hf-tag{gap:6px}.hf-tag b{font-size:15px}.hf-tag .evp{font-size:10.5px;padding:5px 9px;letter-spacing:.2px;gap:0}
   .hf-tag:first-child{align-items:flex-start;text-align:left}.hf-tag:first-child .evp{align-self:flex-start}.hf-tag:last-child{align-items:flex-end;text-align:right}.hf-tag:last-child .evp{align-self:flex-end}.hf-tag .evp::before{display:none}
   .cd-row div{width:54px}
@@ -293,7 +305,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
     <div class="hf-tags">
       <div class="hf-tag"><b>Mike Perry</b><span class="evp">UFC 337 Orlando · Feb 20</span></div>
       <div class="hf-tag hf-tag-c"><b>Bo Nickal</b><span class="evp">UFC Fight Night · Feb 13</span></div>
-      <div class="hf-tag"><b>Anthony Pettis</b><span class="evp">IPBL · Jan 23</span></div>
+      <div class="hf-tag"><b>Anthony Pettis</b><span class="evp">IPBL India · Jan 23</span></div>
     </div>
   </div>
   <div class="sparks" id="gwSparks" aria-hidden="true"></div>
@@ -301,7 +313,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .45s forwards}
     <div class="g-copy">
       <span class="chip-live chip-or"><span class="dot"></span>Fight App giveaway · Free to enter</span>
       <h1 class="disp it">Win $2,000 +<br><span class="o">Fight Night<br>Tickets</span></h1>
-      <p class="lede">$2,000 and two tickets to <b>Mike Perry's return</b>, <b>Bo Nickal's UFC Fight Night</b> or <b>Anthony Pettis</b> at the IPBL. Free to enter.</p>
+      <p class="lede">$2,000 and two tickets to <b>Mike Perry's return</b>, <b><span class="nw">Bo Nickal's</span> UFC Fight Night</b> or <b>Anthony Pettis</b> at the IPBL. Free to enter.</p>
       <div class="cd" aria-live="off">
         <span class="cd-label">Entries close in</span>
         <div class="cd-row" id="cd"><div><b>--</b><small>Days</small></div><div><b>--</b><small>Hrs</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>
@@ -405,5 +417,21 @@ const run=()=>document.querySelectorAll('.sparks>i').forEach(bake);run();addEven
 window.__sparkPause=(root,on)=>root.querySelectorAll('i[data-b]').forEach(i=>i.getAnimations().forEach(a=>on?a.play():a.pause()));})();
 </script>
 <script>/* pause the hero embers once it scrolls away */(()=>{const h=document.querySelector('.gw-hero');if(!h||!window.IntersectionObserver)return;new IntersectionObserver(es=>es.forEach(e=>{h.classList.toggle('zz',!e.isIntersecting);window.__sparkPause&&__sparkPause(h,e.isIntersecting)}),{rootMargin:'100px 0px'}).observe(h)})();</script>
+<script>/* mobile: light parallax on the fighters while the hero is on screen; eased toward the scroll so it glides instead of stepping. Perry, Pettis and Bo each drift at their own speed */(()=>{const g=document.querySelector(".hf-grp");if(!g||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const mq=matchMedia("(max-width:640px)");let t=0,c=0,raf=0;const f=()=>{if(!mq.matches){raf=0;g.style.removeProperty("--sy");return}c+=(t-c)*.14;if(Math.abs(t-c)<.05)c=t;g.style.setProperty("--sy",c.toFixed(2));raf=c!==t?requestAnimationFrame(f):0};const on=()=>{t=Math.min(scrollY,900);if(!raf)raf=requestAnimationFrame(f)};addEventListener("scroll",on,{passive:true});t=c=Math.min(scrollY,900);g.style.setProperty("--sy",c)})();</script>
+<style>/* desktop hover: the fighter under the pointer (and his name + pill) leans gently toward it */
+@media (hover:hover) and (min-width:641px){.hf-imgs>.hf,.hf-tags>.hf-tag{transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s ease}.hf-imgs>.hf.mg{filter:brightness(1.05)}}
+@media (prefers-reduced-motion:reduce){.hf-imgs>.hf,.hf-tags>.hf-tag{transform:none!important}}</style>
+<script>(()=>{if(!matchMedia("(hover:hover) and (min-width:641px)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const hero=document.querySelector(".gw-hero"),g=document.querySelector(".hf-grp");if(!hero||!g)return;
+const im=[g.querySelector(".hf-l"),g.querySelector(".hf-c"),g.querySelector(".hf-r")],tg=g.querySelectorAll(".hf-tags>.hf-tag");let cur=-1,q=0,ev;
+const clr=i=>{if(i<0)return;im[i].style.transform="";im[i].classList.remove("mg");if(tg[i])tg[i].style.transform=""};
+const run=()=>{q=0;const r=g.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let i=-1;if(x>=0&&x<=r.width&&y>=0&&y<=r.height)i=Math.min(2,Math.floor(x/r.width*3));
+if(i!==cur){clr(cur);cur=i}if(i<0)return;const cx=r.width*(i+.5)/3,cy=r.height*.5,dx=Math.max(-1,Math.min(1,(x-cx)/(r.width/6))),dy=Math.max(-1,Math.min(1,(y-cy)/(r.height/2)));
+im[i].style.transform="translate("+(dx*9).toFixed(1)+"px,"+(dy*6-4).toFixed(1)+"px)";im[i].classList.add("mg");if(tg[i])tg[i].style.transform="translate("+(dx*12).toFixed(1)+"px,"+(dy*7-3).toFixed(1)+"px)"};
+hero.addEventListener("pointermove",e=>{ev=e;if(!q)q=requestAnimationFrame(run)},{passive:true});hero.addEventListener("pointerleave",()=>{clr(cur);cur=-1})})();</script>
+<style>/* page scrollbar: thin and dark; the thumb shows only while scrolling or when the pointer is near the right edge */
+body{cursor:default}input,textarea{cursor:text}
+html{scrollbar-width:thin;scrollbar-color:transparent transparent}html.sc{scrollbar-color:rgba(255,255,255,.22) transparent}</style>
+<script>(()=>{const h=document.documentElement;let t;const on=()=>{h.classList.add("sc");clearTimeout(t);t=setTimeout(()=>h.classList.remove("sc"),900)};addEventListener("scroll",on,{passive:true});addEventListener("pointermove",e=>{if(innerWidth-e.clientX<24)on()},{passive:true})})();</script>
 </body>
 </html>
