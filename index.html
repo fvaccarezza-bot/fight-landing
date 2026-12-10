@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fight App Landings</title>
+<title>Fight App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png?v=3">
@@ -2001,6 +2001,8 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
 @keyframes ptLb{0%{opacity:1;clip-path:inset(64% 0 20% 0);translate:-15px 0}7%{opacity:1;clip-path:inset(14% 0 72% 0);translate:11px 0}14%{opacity:1;clip-path:inset(76% 0 10% 0);translate:-6px 0}21%,100%{opacity:0}}
 @keyframes ptDone{to{visibility:hidden;pointer-events:none}}
 </style>
+<link rel="stylesheet" href="magic.css">
+<script src="magic.js" defer></script>
 </head>
 <body>
 <div class="ptx" aria-hidden="true"><i class="pt-o"></i><i class="pt-k"></i><b><img src="img/fist.svg" alt=""></b></div>
@@ -2767,7 +2769,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 $$('[data-wl]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input'),m=f.parentNode.querySelector('.wl-msg'),ck=f.parentNode.querySelector('.wl-agree input'),v=i.value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.className='wl-msg err';m.textContent='Enter a valid email, like name@email.com.';return}
   if(ck&&!ck.checked){m.className='wl-msg err';m.textContent='Tick the box to agree to the Terms of Use and Privacy Policy.';return}
-  m.className='wl-msg';m.textContent='You’re on the list. We’ll email you before launch.';i.value='';if(ck)ck.checked=false}));
+  window.FX?FX.ok(m,'You’re on the list. We’ll email you before launch.'):(m.className='wl-msg',m.textContent='You’re on the list. We’ll email you before launch.');i.value='';if(ck)ck.checked=false}));
 
 if(!reduce){setInterval(mTick,1000);setInterval(()=>chat(Math.random()<.3),1700)}
 })();

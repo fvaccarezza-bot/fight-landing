@@ -289,6 +289,8 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
 @keyframes ptLb{0%{opacity:1;clip-path:inset(64% 0 20% 0);translate:-15px 0}7%{opacity:1;clip-path:inset(14% 0 72% 0);translate:11px 0}14%{opacity:1;clip-path:inset(76% 0 10% 0);translate:-6px 0}21%,100%{opacity:0}}
 @keyframes ptDone{to{visibility:hidden;pointer-events:none}}
 </style>
+<link rel="stylesheet" href="magic.css">
+<script src="magic.js" defer></script>
 </head>
 <body>
 <div class="ptx" aria-hidden="true"><i class="pt-o"></i><i class="pt-k"></i><b><img src="img/fist.svg" alt=""></b></div>
@@ -359,7 +361,7 @@ $$('[data-rules]').forEach(b=>b.addEventListener('click',()=>window.open('offici
 $$('[data-wl]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input'),m=f.parentElement.querySelector('.wl-msg'),a=$('#gwAgree'),v=i.value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.className='wl-msg err';m.textContent='Enter a valid email, like name@email.com.';return}
   if(a&&!a.checked){m.className='wl-msg err';m.textContent='Tick the box to agree to the Official Rules.';return}
-  m.className='wl-msg';m.textContent='You’re in. Good luck!';i.value='';if(a)a.checked=false}));
+  window.FX?FX.ok(m,'You’re in. Good luck!'):(m.className='wl-msg',m.textContent='You’re in. Good luck!');i.value='';if(a)a.checked=false}));
 })();
 </script>
 <script>

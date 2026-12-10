@@ -1,0 +1,38 @@
+/* small shared touches for index.html and giveaway.html (see magic.js) */
+
+/* signup success: the fist slams in, a ring and sparks burst out, then the message */
+.okb{display:inline-flex;width:max-content;max-width:100%;align-items:center;gap:12px;color:var(--fg,#fff);font-weight:600}
+.okf{position:relative;flex:none;width:26px;height:29px}
+.okf b{position:absolute;inset:0;background:linear-gradient(160deg,#ffb299,#ff4a26 60%);-webkit-mask:url(img/fist.svg) center/contain no-repeat;mask:url(img/fist.svg) center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(255,74,38,.6));animation:okSlam .55s cubic-bezier(.2,.9,.3,1.25) both}
+.okf::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(255,106,66,.9);box-shadow:0 0 12px rgba(255,74,38,.6);opacity:0;animation:okRing .7s .22s cubic-bezier(.2,.7,.3,1)}
+.okf i{position:absolute;left:50%;top:50%;width:3px;height:9px;margin:-4.5px 0 0 -1.5px;border-radius:2px;background:linear-gradient(#ffe0d4,#ff4a26);rotate:var(--a);opacity:0;animation:okSpark .6s .2s ease-out}
+.okt{animation:okTxt .5s .3s ease-out both}
+@keyframes okSlam{0%{opacity:0;scale:2.6;rotate:-18deg}55%{opacity:1;scale:.86;rotate:4deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes okRing{0%{opacity:.9;scale:.5}100%{opacity:0;scale:1.6}}
+@keyframes okSpark{0%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-30px) scaleY(.4)}}
+@keyframes okTxt{from{opacity:0;translate:-8px 0}}
+
+/* countdowns: a digit that changes drops in (driven by magic.js) */
+.cd-row b,.gwb-cd b{display:inline-block}
+
+/* fight ticker: pauses under the mouse, the fight you point at lights up */
+@media (hover:hover){
+  .ubar:hover .ticker-track{animation-play-state:paused}
+  .ut{transition:color .25s}
+  .ut .lg{transition:color .25s,background .25s,box-shadow .25s}
+  .ut:hover{color:#ffb299}
+  .ut:hover .lg{color:#fff;background:linear-gradient(#ff5a33,#e8340f);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 14px rgba(255,74,38,.55)}
+  .ut:hover .d{color:#fff}
+}
+
+/* giveaway: a fighter's giveaway that has closed gets a stamp on the name tag */
+.hf-tag.closed{opacity:.75}
+.hf-tag.closed b{position:relative}
+.hf-tag.closed b::after{content:"Closed";position:absolute;left:50%;bottom:100%;margin-bottom:10px;translate:-50% 0;rotate:-7deg;padding:4px 9px 3px;border:2px solid #ff4a26;border-radius:6px;font:800 12px/1 var(--f-ui,sans-serif);letter-spacing:.18em;color:#ff6a42;background:rgba(10,8,7,.78);box-shadow:0 0 14px rgba(255,74,38,.35);white-space:nowrap;text-shadow:none}
+.hf-tag.closed .evp{text-decoration:line-through;text-decoration-color:rgba(255,74,38,.8)}
+
+/* live signup count (only shown once magic.js has a real number) */
+.wl-count{margin:0;font-family:var(--f-ui,sans-serif);font-size:13px;letter-spacing:.06em;color:var(--fg-3,#888)}
+.wl-count b{color:#ff8a66;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){.okf b,.okf::after,.okf i,.okt{animation:none}.okf i,.okf::after{display:none}}
