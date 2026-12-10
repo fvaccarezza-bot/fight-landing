@@ -2791,7 +2791,7 @@ window.__sparkPause=(root,on)=>root.querySelectorAll('i[data-b]').forEach(i=>i.g
 <style>/* page scrollbar: thin and dark; the thumb shows only while scrolling or when the pointer is near the right edge */
 body{cursor:default}input,textarea{cursor:text}
 /* hero background runs up behind the navbar; the bar only darkens once you scroll */
-@media (max-width:640px){.us-hero::before{background:url(img/bg-mob.png) 0 0/100% auto no-repeat;opacity:1}}
+@media (max-width:640px){.us-hero::before{background:url(img/bg-mob.png) 0 0/100% auto no-repeat;opacity:1;-webkit-mask:linear-gradient(#000 calc(150vw),transparent calc(200vw - 2px));mask:linear-gradient(#000 calc(150vw),transparent calc(200vw - 2px))}}
 .us-hero{margin-top:-69px;padding-top:69px}.nav{transition:background-color .35s,border-color .35s,backdrop-filter .35s}html:not(.nsc) .nav{background-color:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 html{scrollbar-width:thin;scrollbar-color:transparent transparent}html.sc{scrollbar-color:rgba(255,255,255,.22) transparent}</style>
 <script>(()=>{const h=document.documentElement;let t;const on=()=>{h.classList.add("sc");clearTimeout(t);t=setTimeout(()=>h.classList.remove("sc"),900)};addEventListener("scroll",()=>{on();h.classList.toggle("nsc",scrollY>8)},{passive:true});h.classList.toggle("nsc",scrollY>8);addEventListener("pointermove",e=>{if(innerWidth-e.clientX<24)on()},{passive:true})})();</script>
