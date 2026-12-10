@@ -539,6 +539,7 @@ footer .brand{color:#fff}
   .us-hero .lede{margin-inline:auto;font-size:14px;max-width:36ch}
   .us-hero .lede .m-br{display:inline}
   .us-hero h1{font-size:clamp(56px,17vw,120px)}
+  .finale .final h2{font-size:clamp(56px,17vw,120px)}
   .us-hero .store{height:46px;padding:0 14px 0 12px;gap:9px;border-radius:12px}
   .us-hero .store small{font-size:8.5px;margin-bottom:3px}
   .us-hero .store b{font-size:15.5px}
@@ -1836,7 +1837,9 @@ footer .brand{color:#fff}
 @keyframes txfa{from{transform:translate(0,0) rotate(0)}to{transform:translate(3px,-9px) rotate(.5deg)}}
 @keyframes txfb{from{transform:translate(0,0)}to{transform:translate(-3px,-11px)}}
 .tx-prof{transition-property:opacity,translate,filter,transform;transition-duration:.8s,1s,.6s,.5s}.tx-sh{transition-property:opacity,translate,scale,filter,transform;transition-duration:.8s,1s,.6s,.6s,.5s}
-@media (max-width:900px){.lx-wrap{margin-top:36px}#u-tip .split>.lx-wrap{order:1;margin-top:-34px;margin-bottom:-24px}#u-tip .tx{zoom:calc(var(--k) * 1.08);translate:-14px 0}.rx-seg span{font-size:17px;padding:13px 20px}.rx-seg{padding:5px}}
+@media (max-width:900px){.lx-wrap{margin-top:36px}#u-tip .split>.lx-wrap{order:1;margin-top:-34px;margin-bottom:-24px}#u-tip .tx{zoom:calc(var(--k) * 1.08);translate:0 0}
+  #u-tip .tx-prof{scale:.88;transform-origin:0 0}#u-tip .tx-tf{left:70px;top:151px}#u-tip .tx-chip{left:250px;top:4px}
+  #u-tip .tx-sh{left:164px;top:184px}.rx-seg span{font-size:17px;padding:13px 20px}.rx-seg{padding:5px}}
 @media (prefers-reduced-motion:reduce){.tx-prof,.tx-sh,.rx-c>.bob,.tx-chip,.rx-c .bob>.leader{animation:none}}
 .tp-legal{margin-top:22px;max-width:460px;font:400 13px/1.5 var(--f-body);color:rgba(255,255,255,.38)}
 .tp-why{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-direction:column;gap:20px;max-width:520px}
@@ -2112,7 +2115,7 @@ html.pt-in.pt-ready .ptx{animation:ptDone 0s .42s forwards}
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#us"><img src="img/fist.svg" alt="">FIGHT APP</a>
-    <div class="nav-cta"><span class="region">US</span><a class="btn btn-primary btn-sm" href="#u-get">Get the app</a></div>
+    <div class="nav-cta"><span class="region">US</span><a class="btn btn-primary btn-sm" href="#u-get">Get notified</a></div>
   </div>
 </nav>
 
@@ -2258,7 +2261,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   const h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();
   const wasUs=!$('#page-us').hidden;if(h!==location.hash)history.pushState(null,'',h);route();
   const switched=wasUs===$('#page-us').hidden,top=h==='#us'||h==='#global';
-  if(switched)go(0,true);if(!top)go(document.getElementById(h.slice(1)),switched);else if(!switched)go(0)});
+  if(switched)go(0,true);if(!top)go(document.getElementById(h.slice(1)),switched);else if(!switched)go(0);
+  /* CTAs that point at the waitlist land with the email field focused */
+  if(h==="#u-get"&&a.matches(".btn,.store")){const i=$("#uEmail");if(i)setTimeout(()=>i.focus({preventScroll:true}),reduce?50:1150)}});
 
 /* ---------- embers on the global hero ---------- */
 (function(){const c=$('#embers');if(!c||reduce)return;const x=c.getContext('2d');let W,H,P=[];
@@ -2747,10 +2752,17 @@ if(!reduce){setInterval(mTick,1000);setInterval(()=>chat(Math.random()<.3),1700)
 .gwb-x{position:absolute;top:9px;right:9px;z-index:2;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#ccc;font-size:15px;line-height:1;cursor:pointer}
 .gwb-x:hover{background:rgba(255,255,255,.16);color:#fff}
 @media (max-width:640px){
-  .gwb{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;height:178px;padding:10px 46% 10px 16px;border-radius:16px}
-  .gwb-fl{right:68px}.gwb-fr{right:-14px}.gwb-fc{right:18px}
-  .gwb-t{font-size:19px;margin-top:7px}.gwb-cd{margin-top:7px}.gwb-cd span{min-width:28px}.gwb-cd b{font-size:12px}
-  .gwb-go{height:26px;margin-top:8px;font-size:10px;padding:0 12px}
+  .gwb{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;height:182px;padding:12px 44% 12px 16px;border-radius:16px}
+  .gwb-ch{display:none}.gwb-t{margin-top:0!important}
+  .gwb-f{height:100%;bottom:-14%}.gwb-fc{height:108%}
+  .gwb-fl{right:100px}.gwb-fr{right:12px}.gwb-fc{right:48px}
+  .gwb-ch{height:23px;padding:0 10px;font-size:9.5px;gap:7px}.gwb-ch i{width:6px;height:6px}
+  .gwb-t{font-size:22px;margin-top:9px}.gwb-cd{margin-top:9px;gap:6px}.gwb-cd span{min-width:33px;padding:5px 0 4px}.gwb-cd b{font-size:14px}.gwb-cd small{font-size:7.5px}
+  .gwb-go{height:28px;margin-top:10px;font-size:10.5px;padding:0 13px}
+}
+@media (max-width:374px){
+  .gwb-f{height:92%}.gwb-fc{height:100%}
+  .gwb-fl{right:76px}.gwb-fr{right:2px}.gwb-fc{right:34px}
 }
 @media (prefers-reduced-motion:reduce){.gwb{transition:opacity .3s ease;transform:none}}
 </style>
