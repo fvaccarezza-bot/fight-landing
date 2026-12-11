@@ -173,7 +173,7 @@ footer .brand{color:#fff}
 @media (min-width:1500px){:root{--hw:min(1720px,calc(92vw / var(--z,1)))}.nav .wrap,.gw-hero .wrap{max-width:none;width:var(--hw);padding-inline:0}.hf-grp{right:calc((100% - var(--hw)) / 2);height:min(calc(100% - 40px),calc((var(--hw) - 580px) * 6 / 7))}}
 /* ultrawide: a bit higher */
 @media (min-width:2400px){.gw-hero .wrap{padding-block:40px calc(40px + 8vh)}.hf-grp{bottom:calc(4% + 8vh);height:min(calc(96% - 40px - 8vh),calc((var(--hw) - 580px) * 6 / 7),1100px)}}
-.hf{position:absolute;bottom:0;height:90%;width:auto;aspect-ratio:1024/1536;object-fit:cover;object-position:top;--fm:linear-gradient(var(--fade-to,to right),transparent 0%,#000 var(--fa,4%),#000 var(--fb,74%),transparent 100%);-webkit-mask-image:var(--fm);mask-image:var(--fm)}
+.hf{position:absolute;bottom:0;height:90%;box-sizing:content-box;padding-top:40px;width:auto;aspect-ratio:1024/1536;object-fit:cover;object-position:top;--fm:linear-gradient(var(--fade-to,to right),transparent 0%,#000 var(--fa,4%),#000 var(--fb,74%),transparent 100%);-webkit-mask-image:var(--fm);mask-image:var(--fm)}
 .hf-c{-webkit-mask-image:none;mask-image:none}
 .hf-imgs{position:absolute;inset:0;--vm:linear-gradient(#000 60%,rgba(0,0,0,.55) 80%,transparent 94%);-webkit-mask-image:var(--vm);mask-image:var(--vm)}
 /* soft blur over the waist so the shorts logos are not legible, without a hard cut */
@@ -436,14 +436,18 @@ html.pt-ready .hf-smoke{animation:hfSmokeIn 2.4s .8s ease-out backwards}
 }
 @keyframes hfSmokeA{0%{transform:translate3d(-4%,2%,0) scale(1)}50%{transform:translate3d(3%,-3%,0) scale(1.08)}100%{transform:translate3d(6%,1%,0) scale(1.03)}}
 @keyframes hfSmokeB{0%{transform:translate3d(5%,-1%,0) scale(1.06)}50%{transform:translate3d(-3%,2%,0) scale(1)}100%{transform:translate3d(-6%,-3%,0) scale(1.1)}}
-@keyframes hfSmokeIn{from{opacity:0}}</style>
+@keyframes hfSmokeIn{from{opacity:0}}
+/* desktop hover: a slow orange rim light on the fighter (padding-top on .hf leaves room for it above the head) */
+</style>
 <script>(()=>{if(!matchMedia("(hover:hover) and (min-width:641px)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const hero=document.querySelector(".gw-hero"),g=document.querySelector(".hf-grp");if(!hero||!g)return;
 const im=[g.querySelector(".hf-l"),g.querySelector(".hf-c"),g.querySelector(".hf-r")],tg=g.querySelectorAll(".hf-tags>.hf-tag");let cur=-1,q=0,ev;
 const fr=[0,2].map(k=>{const c=im[k].cloneNode();c.removeAttribute("fetchpriority");c.classList.add("hf-fr");c.alt="";im[1].after(c);return c});const FR={0:fr[0],2:fr[1]};
 const clr=i=>{if(i<0)return;im[i].style.transform="";im[i].classList.remove("mg");if(FR[i]){FR[i].style.transform="";FR[i].classList.remove("on")}if(tg[i])tg[i].style.transform=""};
+let lb=0;const bst=i=>{
+[im[i],FR[i]].forEach(el=>el&&el.animate([{filter:"brightness(1.05) drop-shadow(0 0 0 rgba(255,106,66,0))"},{filter:"brightness(1.15) drop-shadow(0 0 18px rgba(255,106,66,.8))",offset:.3},{filter:"brightness(1.05) drop-shadow(0 0 0 rgba(255,106,66,0))"}],{duration:1700,easing:"cubic-bezier(.33,.1,.25,1)"}))};
 const run=()=>{q=0;const r=g.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let i=-1;if(x>=0&&x<=r.width&&y>=0&&y<=r.height)i=Math.min(2,Math.floor(x/r.width*3));
-if(i!==cur){clr(cur);cur=i}if(i<0)return;const cx=r.width*(i+.5)/3,cy=r.height*.5,dx=Math.max(-1,Math.min(1,(x-cx)/(r.width/6))),dy=Math.max(-1,Math.min(1,(y-cy)/(r.height/2)));
+if(i!==cur){clr(cur);cur=i;if(i>=0&&performance.now()-lb>900){lb=performance.now();bst(i)}}if(i<0)return;const cx=r.width*(i+.5)/3,cy=r.height*.5,dx=Math.max(-1,Math.min(1,(x-cx)/(r.width/6))),dy=Math.max(-1,Math.min(1,(y-cy)/(r.height/2)));
 const T="translate("+(dx*9).toFixed(1)+"px,"+(dy*6-4).toFixed(1)+"px)"+(i!==1?" scale(1.03)":"");im[i].style.transform=T;im[i].classList.add("mg");if(FR[i]){FR[i].style.transform=T;FR[i].classList.add("on")}if(tg[i])tg[i].style.transform="translate("+(dx*12).toFixed(1)+"px,"+(dy*7-3).toFixed(1)+"px)"};
 hero.addEventListener("pointermove",e=>{ev=e;if(!q)q=requestAnimationFrame(run)},{passive:true});hero.addEventListener("pointerleave",()=>{clr(cur);cur=-1})})();</script>
 <style>/* page scrollbar: thin and dark; the thumb shows only while scrolling or when the pointer is near the right edge */
