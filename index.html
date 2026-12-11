@@ -498,6 +498,16 @@ html.pt-ready .hero-slot::before{animation:hwHalo 1.8s 1.45s ease-out backwards}
 html.pt-ready .hero-slot::after{animation:hwUp 1s 1.6s ease-out backwards}
 }
 @keyframes hwHalo{0%{opacity:0;scale:.4}35%{opacity:1;scale:1.18}100%{opacity:1;scale:1}}
+/* hero background reveal, in sync with the headline: the arena lights come up out of the dark while PREDICT. and COMPETE. land,
+   then the embers drift in and the ticker settles under the phone */
+html.pt-in:not(.pt-ready) .us-hero::before,html.pt-in:not(.pt-ready) #usSparks,html.pt-in:not(.pt-ready) .us-hero .gw-pill,html.pt-in:not(.pt-ready) .ubar .ticker-track{opacity:0}
+html.pt-ready .us-hero::before{animation:hwBg 2.8s .05s cubic-bezier(.22,1,.36,1) backwards}
+html.pt-ready #usSparks{animation:hwFade 2.2s 1.15s ease-out backwards}
+html.pt-ready .us-hero .gw-pill{animation:hwUp .8s .1s ease-out backwards}
+html.pt-in .ubar .ticker-track{transition:opacity 1s 1.8s ease-out}
+@keyframes hwBg{0%{opacity:0;scale:1.12;filter:brightness(.3)}35%{opacity:.95}100%{opacity:.95;scale:1;filter:brightness(1)}}
+@keyframes hwFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html.pt-ready .us-hero::before,html.pt-ready #usSparks,html.pt-ready .us-hero .gw-pill{animation:none}html.pt-in .ubar .ticker-track{transition:none}}
 /* sparks: same recipe as fightapp.com/giveaway, 3x the count */
 .sparks{pointer-events:none;position:absolute;inset:0;overflow:clip;container-type:size;z-index:0}
 .us-hero .wrap{position:relative;z-index:1}
@@ -1167,7 +1177,7 @@ html.pt-ready .hero-slot::after{animation:hwUp 1s 1.6s ease-out backwards}
 .hs.nt,.hs.nt *,.hs.nt *::before,.hs.nt *::after{transition:none!important}
 .hs-pw{position:absolute;inset:0;filter:drop-shadow(0 24px 30px rgba(0,0,0,.7));opacity:0;transition:opacity .08s ease}
 .hs-pi{position:absolute;inset:0;background:var(--im) 0 0/100% 100% no-repeat;transition:transform .9s cubic-bezier(.34,1.35,.64,1)}
-.pw1 .hs-pi{--im:url(img/screens/s1-list.jpg?v=2);background-size:100% 137.7%;background-position:0 73.26%;clip-path:inset(48.63% 3.98% 39.24% 3.98% round 3.6%/1.7%);transform-origin:50% 54%}
+.pw1 .hs-pi{--im:url(img/screens/s1-list.jpg?v=3);background-size:100% 137.7%;background-position:0 73.26%;clip-path:inset(48.63% 3.98% 39.24% 3.98% round 3.6%/1.7%);transform-origin:50% 54%}
 /* step 2 (Figma 6082:30690): the Mike Perry pick button lifts out */
 .pw2{container-type:inline-size}
 .pw2 .hs-pi{background:none;transform-origin:26% 57%}
@@ -1335,8 +1345,8 @@ html.pt-ready .hero-slot::after{animation:hwUp 1s 1.6s ease-out backwards}
 .hsm.p1 .hs-s1,.hsm.p2 .hs-s1,.hsm.p2 .hs-s2{visibility:hidden}.hsm.p1 .hs-s2,.hsm.p2 .hs-s3{transform:none!important;filter:none!important}
 .hs-l{position:absolute;inset:0;background:var(--im) 0 0/100% 100% no-repeat}
 .hs-l,.hs-dlg,.hs-ring{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .5s ease}
-/* step 01 (Figma 6070:9308): the Upcoming list scrolls past PFL and Topuria and settles on Perry vs Nickal */
-.hs-s1 .s1-list{--im:url(img/screens/s1-list.jpg?v=2);bottom:auto;height:137.7%}
+/* step 01 (Figma 6070:9308): the Upcoming list scrolls past PFL and Topuria and settles on Pyfer vs Nickal (Feb 13) */
+.hs-s1 .s1-list{--im:url(img/screens/s1-list.jpg?v=3);bottom:auto;height:137.7%}
 .s1-hole{position:absolute;left:3.98%;top:55.37%;width:92.04%;height:8.81%;border-radius:4.3%/15%;background:#080808;visibility:hidden}
 .s1-scrim{position:absolute;left:0;right:0;top:85.13%;bottom:0;background:linear-gradient(rgba(8,8,8,0),rgba(8,8,8,.6) 30%,#080808 49%)}
 .s1-tb{position:absolute;left:3.73%;top:88.72%;width:92.54%;height:auto;max-width:none;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
@@ -2348,7 +2358,8 @@ el.innerHTML=h;el.classList.add("embers")})();
 /* ---------- US ticker ---------- */
 /* real upcoming cards only (no fake or "live" matchups). Researched Dec 10, 2026: re-check on ufc.com / mostvaluablepromotions.com before launch.
    Left out while sources disagree: UFC 336 Jan 30 (Van vs Kape or Saint Denis) and MVP Feb 20 (Dubois vs Han or Turhan vs Baumgardner). No PFL 2027 dates announced yet. */
-const UTK=[['UFC 335','Oliveira vs Lopes','Sat, Dec 12'],['MVP','Paul vs Doumbé','Thu, Dec 24'],['MVP','Serrano vs Falzon','Sat, Jan 9'],['UFC FN','Rodriguez vs Garcia','Sat, Jan 16'],['UFC FN','Brady vs Bonfim','Sat, Jan 23']];
+/* [league, fight, date, live?, drop-after] — each fight leaves the ticker by itself at noon ET the day after it happens */
+const UTK=[['UFC 335','Oliveira vs Lopes','Sat, Dec 12',0,'2026-12-13'],['PFL','Lapilus vs McKee','Sat, Dec 19',0,'2026-12-20'],['MVP','Paul vs Doumbé','Thu, Dec 24',0,'2026-12-25'],['MVP','Serrano vs Falzon','Sat, Jan 9',0,'2027-01-10'],['UFC FN','Rodriguez vs Garcia','Sat, Jan 16',0,'2027-01-17'],['UFC FN','Brady vs Bonfim','Sat, Jan 23',0,'2027-01-24'],['UFC 336','Van vs Kape','Sat, Jan 30',0,'2027-01-31'],['MVPW 09','Dubois vs Han','Sat, Feb 20',0,'2027-02-21']].filter(t=>Date.now()<Date.parse(t[4]+'T12:00:00-05:00'));
 const uRow=UTK.map(t=>'<span class="ut'+(t[3]?' live':'')+'"><span class="lg">'+t[0]+'</span>'+t[1]+'<span class="d">'+t[2]+'</span></span><i class="us-sep" aria-hidden="true"></i>').join('');
 $('#usTicker').innerHTML=uRow.repeat(4);
 
@@ -2394,7 +2405,7 @@ const RB=[['Most wins','All-time leaders','Wins','50','All-time<br>record','Wins
   ['Unbeaten','Longest undefeated streaks','Streak','50','Fights<br>unbeaten','Streak',[['mayweather-2','Floyd','Mayweather','50','50-0-0'],['khabib-2','Khabib','Nurmagomedov','29','29-0-0'],['gsp','Georges','St-Pierre','13','26-2-0']]],
   ['Knockout leaders','Most knockout wins','<span class="lc">KOs</span>','68','Knockout<br>wins','<span class="lc">KOs</span>',[['foreman','George','Foreman','68','76-5-0'],['tyson','Mike','Tyson','44','50-7-0'],['wilder','Deontay','Wilder','43','45-4-1']]]];
 if($('#rb'))$('#rb').innerHTML=RB.map(s=>'<div class="rb-sec"><div class="rb-h"><b>'+s[0]+'</b><small>'+s[1]+'</small></div><div class="rb-row"><div class="rb-hero"><em>'+s[2]+'</em><strong>'+s[3]+'</strong><small>'+s[4]+'</small></div>'+
-  s[6].map((l,i)=>'<div class="leader fc"><img class="pt" src="img/figma/p-'+l[0]+'.jpg" alt="" loading="lazy"><span class="fade"></span><span class="m-c"></span><span class="m-r"></span><div class="in"><div class="top"><span class="rk">'+(i+1)+'</span><span class="st"><b>'+l[3]+'</b><i>'+s[5]+'</i></span></div><div><div class="nm">'+l[1]+'<br>'+l[2]+'</div><div class="rec">'+l[4]+'</div></div></div></div>').join('')+'</div></div>').join('');
+  s[6].map((l,i)=>'<div class="leader fc"><img class="pt" src="img/figma/p-placeholder.svg" alt="" loading="lazy"><span class="fade"></span><span class="m-c"></span><span class="m-r"></span><div class="in"><div class="top"><span class="rk">'+(i+1)+'</span><span class="st"><b>'+l[3]+'</b><i>'+s[5]+'</i></span></div><div><div class="nm">'+l[1]+'<br>'+l[2]+'</div><div class="rec">'+l[4]+'</div></div></div></div>').join('')+'</div></div>').join('');
 const SP=[['all','All sports'],['mma','MMA'],['boxing','Boxing'],['muaythai','Muay Thai'],['kickboxing','Kickboxing'],['bareknuckle','Bare knuckle'],['grappling','Grappling'],['wrestling','Wrestling'],['slap','Slap']];
 if($('#sports'))$('#sports').innerHTML=SP.map((s,i)=>'<button class="sport'+(i?'':' all-t')+'" aria-pressed="'+!i+'"><span class="art"><img'+(i?'':' class="all"')+' src="img/figma/ticket-'+s[0]+'.svg" alt=""></span><span>'+s[1]+'</span></button>').join('');
 $$('.sport').forEach(b=>b.onclick=()=>$$('.sport').forEach(x=>x.setAttribute('aria-pressed',x===b)));
@@ -2668,12 +2679,12 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
       ['Unbeaten','Streak','50','Fights unbeaten',[['mayweather-2','Floyd','Mayweather','50','50-0-0'],['khabib-2','Khabib','Nurmagomedov','29','29-0-0'],['gsp','Georges','St-Pierre','13','26-2-0']]],
       ['Knockouts','KOs','68','Knockout wins',[['foreman','George','Foreman','68','76-5-0'],['tyson','Mike','Tyson','44','50-7-0'],['wilder','Deontay','Wilder','43','45-4-1']]]];
     const st=rx.querySelector('.rx-st'),seg=[...rx.querySelectorAll('.rx-seg span')],ind=rx.querySelector('.rx-ind'),wm=rx.querySelector('.rx-wm b'),strip=rx.querySelector('.rx-strip'),slots=[rx.querySelector('.c1'),rx.querySelector('.c2'),rx.querySelector('.c3')];
-    const card=(d,l,i,cls)=>'<div class="leader fc'+(cls||'')+'"><img class="pt" src="img/figma/p-'+l[0]+'.jpg" alt=""><span class="fade"></span><span class="m-c"></span><span class="m-r"></span><div class="in"><div class="top"><span class="rk">'+(i+1)+'</span><span class="st"><b>'+l[3]+'</b><i>'+d[1]+'</i></span></div><div><div class="nm">'+l[1]+'<br>'+l[2]+'</div><div class="rec">'+l[4]+'</div></div></div><span class="shn"></span></div>';
+    const card=(d,l,i,cls)=>'<div class="leader fc'+(cls||'')+'"><img class="pt" src="img/figma/p-placeholder.svg" alt=""><span class="fade"></span><span class="m-c"></span><span class="m-r"></span><div class="in"><div class="top"><span class="rk">'+(i+1)+'</span><span class="st"><b>'+l[3]+'</b><i>'+d[1]+'</i></span></div><div><div class="nm">'+l[1]+'<br>'+l[2]+'</div><div class="rec">'+l[4]+'</div></div></div><span class="shn"></span></div>';
     let k=0,t=null,vis=false,first=true;
     const pill=()=>{const b=seg[k];ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)'};
     const OD=[.04,0,.08],ND=[.2,.24,.16]; /* slots: c1,c2,c3 — left card leaves first, right card lands first */
     slots.forEach((el,i)=>el.innerHTML='<div class="bob">'+(i?'':'<span class="rx-crown">#1 ALL-TIME</span>')+card(D[0],D[0][4][i],i)+'</div>');
-    const setStrip=()=>{const d=D[k],l=d[4][0];strip.innerHTML='<span class="rx-ph"><img class="f" src="img/figma/p-'+l[0]+'.jpg" alt=""></span><span class="sx"><b>'+(l[1]+' '+l[2]).toUpperCase()+'</b><small><em>'+d[2]+' '+d[1].toUpperCase()+'</em> · '+d[3].toUpperCase()+' · '+l[4]+'</small></span><img class="cb" src="img/tip/certified.png" width="129" height="26" alt="Certified record">'};
+    const setStrip=()=>{const d=D[k],l=d[4][0];strip.innerHTML='<span class="rx-ph"><img class="f" src="img/figma/p-placeholder.svg" alt=""></span><span class="sx"><b>'+(l[1]+' '+l[2]).toUpperCase()+'</b><small><em>'+d[2]+' '+d[1].toUpperCase()+'</em> · '+d[3].toUpperCase()+' · '+l[4]+'</small></span><img class="cb" src="img/tip/certified.png" width="129" height="26" alt="Certified record">'};
     const shine=()=>{const sh=slots[0].querySelector('.leader:not(.old) .shn');if(sh){sh.classList.remove('go');void sh.offsetWidth;sh.classList.add('go')}};
     function swap(){const d=D[k];slots.forEach((el,i)=>{const bob=el.querySelector('.bob');bob.querySelectorAll('.leader.old').forEach(o=>o.remove());const cur=bob.querySelector('.leader');
       if(cur){cur.classList.remove('new');cur.style.setProperty('--od',OD[i]+'s');cur.classList.add('old');setTimeout(()=>cur.remove(),1000)}
